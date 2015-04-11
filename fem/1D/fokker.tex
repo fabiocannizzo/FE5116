@@ -352,10 +352,16 @@ $$
 $$
 which allow to eliminate the first and last rows and columns from the matrices $H$ and $F$.
 If Feller condition is not satisfied, the upper boundary condition is still $p(x_h,t)=0$, but the correct boundary condition to implement for $x=x_l=0$ is the \textit{zero flux} condition (see \cite{feller})
+\begin{equation}
+\label{eq:boundaryl}
+   \lim_{x\rightarrow 0^+} \frac{\sigma^2}{2}(px)_x-\kappa(1-x)p = 0
+\end{equation}
+Since in general $p(0,t)$ can be large, the first equation of the system of ODEs \eqref{eq:sysode} cannot be eliminated and the contribution of the boundary term must be take into account in it. Because of boundary condition \eqref{eq:boundaryl} such contribution is
 $$
-   \lim_{v\rightarrow0^+} \frac{\lambda^2}{2}(pv)_v-\kappa(1-v)p = 0
+   -\lim_{x\rightarrow 0^+} \frac{\sigma^2}{2} ( x \, p)_x = 
+    \lim_{x\rightarrow 0^+} \kappa(x-1)p=-\kappa \, p
 $$
-The first equation cannot be eliminated and we need to take into account also the effect of the boundary term $-\left( \frac{\lambda^2}{2} \left( v \, p\right)_v \right)_{v=v_l}$. Replacing in it the boundary condition, it becomes $\kappa(v_l-1)p$, so the term $\kappa(v_l-1)=-\kappa$ must be added to element $(0,0)$ of matrix $F$.
+so the term $-\kappa$ must be added to element $(0,0)$ of matrix $F$.
 
 %----------------------------------------------------------------------------------------------------------%
 \begin{thebibliography}{9}

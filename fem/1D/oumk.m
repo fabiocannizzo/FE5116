@@ -17,5 +17,10 @@ function y=oumk(x0,kappa,theta,sigma)
 endfunction
 
 function y=auxstiff(x,dx,n,z,cf)
-   assert(false);
+   s=cf.sigma;
+   th=cf.theta;
+   k=cf.kappa;
+   driftterm=k*(dx*(imat(n,z)+rmat(n,z))+(x-th)*jmat(n,z));
+   diffterm=(0.5*s*s/dx)*kmat(n,z);
+   y= driftterm-diffterm;
 endfunction

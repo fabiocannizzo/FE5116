@@ -1,7 +1,8 @@
-function y=cirpdf(x,t,kappa,sigma)
-   ltmean=1;
-   x0=1;
-   s2=sigma*sigma;
+function y=cirpdf(x,t,model)
+   ltmean=model.theta;
+   x0=model.x0;
+   s2=model.sigma*model.sigma;
+   kappa=model.kappa;
    ek=exp(-kappa*t);
    c=(1-ek)*s2/(4*kappa);
    k=4*kappa*ltmean/s2;

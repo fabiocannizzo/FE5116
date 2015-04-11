@@ -14,6 +14,12 @@ function y=cirmk(x0,kappa,theta,sigma)
    
    %y.stiffness=@(x,dx,n,z)stiffness(x,dx,n,z,y); % default implementation
    y.stiffness=@(x,dx,n,z)priv_stiffness(x,dx,n,z,y); % specialized implementation
+   feller=2*kappa*theta>sigma*sigma;
+   if (feller)
+      y.lowBoundary=@nullBoundary;
+   else
+      y.lowBoundary=@(x,F)lowBoundary(x,F,kappa);
+   endif
 endfunction
 
 function y=priv_ivp(x,t,cf)
@@ -34,4 +40,13 @@ function y=priv_stiffness(x,dx,n,z,cf)
    drift=k*(dx*(imat(n,z)+rmat(n,z))+(x-th)*jmat(n,z));
    diffusion=(0.5*s*s)*(jmat(z,n)+qmat(n,z)+(x/dx)*kmat(n,z));
    y= drift-diffusion;
+endfunction
+
+function [F,flag]=lowBoundary(x,F,kappa)
+   if (x(1)>0)
+      flag=true;
+   else
+      flag=false;
+      F(1,1)-=kappa;
+   endif
 endfunction

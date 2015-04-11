@@ -5,8 +5,10 @@ function [x,t,p,s]=fokker(model,x,ts,tk)
   H=mkMatrix(@mass,x);
   F=mkMatrix(model.stiffness,x);
   
+  [F,zeroL] = model.lowBoundary(x,F);
+  
   % remove first and last column and rows (Diricheliet) and integrate
-  vars=2:length(x)-1;
+  vars=1+zeroL:length(x)-1;
   p=integratepdf(x(vars),p0(vars),ts,H(vars,vars),F(vars,vars));
   
   % remove intermediate steps
@@ -15,7 +17,11 @@ function [x,t,p,s]=fokker(model,x,ts,tk)
   
   % add back first and last variables
   z=zeros(1,columns(p));
-  p=[z;p;z];
+  if (zeroL)
+     p=[z;p;z];
+  else
+     p=[p;z];
+  endif
   
   % compute integrals
   if (nargout>3),

@@ -1,13 +1,13 @@
 clear;
 
-x0=1;
+x0=0.1;
 theta=1;
 kappa=2;
-sigma=0.5;
+sigma=3;
 
-xmin=x0-0.5;
-xmax=x0+0.5;
-nelem=50;
+xmin=0.0;
+xmax=x0+2;
+nelem=100;
 
 nDays=20;
 nStepPerDay=24;

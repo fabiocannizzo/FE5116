@@ -23,7 +23,7 @@
     pdfstartview={FitH},    % fits the width of the page to the window
     pdftitle={},    % title
     pdfauthor={Fabio Cannizzo},     % author
-    pdfsubject={Fokker Planck Solution via Finite Elements},   % subject of the document
+    pdfsubject={Numerical Solution of the Fokker Planck Equation for Scalar Stochastic Processes via the Finite Elements},   % subject of the document
     pdfcreator={},   % creator of the document
     pdfproducer={}, % producer of the document
     pdfkeywords={}, % list of keywords
@@ -60,7 +60,7 @@
 %\parindent=25pt
 \parskip 0.05in
 
-\title{Numerical Solution of the Fokker Planck Equation with the Finite Element Method}
+\title{Numerical Solution of the Fokker Planck Equation for Scalar Stochastic Processes with the Finite Element Method}
 \author{Fabio Cannizzo}
 \date{25 Mar 2015}
 
@@ -73,7 +73,7 @@
 \label{sec:abstract}
 %----------------------------------------------------------------------------------------------------------%
 
-This paper discuss the numerical solution of the Fokker Planck equation for a some well known Ito processes via the finite element method.
+This paper discuss the numerical solution of the Fokker Planck equation for some well known scalar Ito's processes with the finite element method.
 
 %----------------------------------------------------------------------------------------------------------%
 \section{Problem Statement}
@@ -102,17 +102,17 @@ Goal of this paper is to integrate numerically equation \eqref{eq:fokker} via th
 \label{sec:weakform}
 %----------------------------------------------------------------------------------------------------------%
 
-Given a generic test function $\omega \in \mathbb{C}^0$, equation \eqref{eq:fokker} is rewritten in weak form on the domain $\Omega$
-\begin{equation}
+Given a generic test function $\omega \in \mathbb{H}^1$, equation \eqref{eq:fokker} is rewritten in weak form on the domain $\Omega$
+\begin{equation*}
 \int_{\Omega} p_t\, \omega\, dx = \int_{\Omega}\left[-(ap)_x+\frac{1}{2}
                   	  (b^2p)_{xx}
              \right] \, \omega\, dx
-\end{equation}
+\end{equation*}
 The term with second derivatives can be integrated by parts:
-\begin{equation}
+\begin{equation*}
    \int_{\Omega}  (b^2p)_{xx}\, \omega\, dx = [ (b^2p)_x \, \omega ]_{x_{l}}^{x_{h}}
 	- \int_{\Omega}  (b^2p)_x \, \omega_{x}\, dx
-\end{equation}
+\end{equation*}
 yielding
 \begin{equation}
 \label{eq:weakpde}
@@ -126,7 +126,7 @@ yielding
 \label{sec:fokkersolution}
 %----------------------------------------------------------------------------------------------------------%
 
-The interval $[x_l,x_h]$ is discretized by the $2M+1$ points $\left\{x_0,x_1, \dots,x_{2M}\right\}$, laid out such that $x_0=x_l$, $x_{2M}=x_h$, $x_j>x_{j-1}$ for $j=1,2,\dots, 2M$, $x_j=\frac{1}{2}(x_{j-1}+x_{j+1})$ for $j=1,3,\dots, 2M-1$. This defines a grid of points which subdivide the region $\Omega$ in elements $\Omega_{c}=[x_{2c},x_{2c+2}]$, $j=0,1,\dots,M-1$. 
+The interval $[x_l,x_h]$ is discretized by $2M+1$ points $\left\{x_0,x_1, \dots,x_{2M}\right\}$, laid out such that $x_0=x_l$, $x_{2M}=x_h$, $x_j>x_{j-1}$ for $j=1,2,\dots, 2M$, $x_j=\frac{1}{2}(x_{j-1}+x_{j+1})$ for $j=1,3,\dots, 2M-1$. This defines a grid of points which subdivide the region $\Omega$ in elements $\Omega_{c}=[x_{2c},x_{2c+2}]$, $c=0,1,\dots,M-1$. 
 
 \noindent The integral in \eqref{eq:weakpde} can be split into the sum of integrals over each of the elements $\Omega_c$, i.e.
 \begin{equation}
@@ -141,7 +141,7 @@ The interval $[x_l,x_h]$ is discretized by the $2M+1$ points $\left\{x_0,x_1, \d
 \label{eq:changeofvar}
 	 x(\phi) = x_{2c} + \phi \, \dvc
 \end{equation}
-where $\dvc=x_{2c+2}-x_{2c}$, equation \eqref{eq:weakpde} becomes
+where $\dvc=x_{2c+2}-x_{2c}$, equation \eqref{eq:weakpde2} becomes
 \begin{equation*}
 \sum_{c=0}^{M-1}\dvc\int_0^1 p_t\, \omega\, d\phi =
 \frac{1}{2} [ (b^2p)_x \, \omega ]_{x_l}^{x_h}
@@ -154,7 +154,7 @@ and since $\phi_x=1/\dvc$
 \frac{1}{2} [ (b^2p)_x \, \omega ]_{x_l}^{x_h}
 +\sum_{c=0}^{M-1}\int_0^1 -(\dvc a_x\, p+a\,p_\phi)\,\omega -\left(bb_xp+\frac{1}{2\dvc} b^2p_\phi\right) \,\omega_{\phi}\,d\phi
 \end{equation}
-The method assumes that at every point in time the solution of PDE \eqref{eq:weakpde4} is approximated within each element $\Omega_c$ as a linear combination of the value of the solution at the 3 grid points $x_{2c},\,x_{2c+1}$ and $x_{2c+2}$
+It is assumed that at every point in time the solution of PDE \eqref{eq:weakpde4} is approximated within each element $\Omega_c$ as a linear combination of the value of the solution at the 3 grid points $x_{2c},\,x_{2c+1}$ and $x_{2c+2}$
 \begin{equation}
 \label{eq:papprox}
    p(\phi)=\sum_{n=0}^{2}p_{2c+n}\,\psi_{n,c}(\phi)
@@ -197,9 +197,8 @@ $$
 
 \noindent Note that the boundary terms may be non null only for the first and the last equation, because in $x=x_l$ the only non null test function is $w_0(x_l)=1$ and in $x=x_h$ the only non null test function is $w_{2M}(x_h)=1$. Since these equations are normally replaced by boundary condition equations, there is no need to evaluate the boundary terms. 
 
-\noindent The system od ODEs can be expressed in matrix form as
+\noindent The system of ODEs \eqref{eq:sysode} can be expressed in matrix form as
 \begin{equation}
-\label{eq:sysodemat}
    H\,p_t = F \, p
 \end{equation}
 which can be solved with the Cranck Nicolson Galerkin method
@@ -351,12 +350,13 @@ $$
    p(x_l,t)=0, \quad p(x_h,t)=0
 $$
 which allow to eliminate the first and last rows and columns from the matrices $H$ and $F$.
-If Feller condition is not satisfied, the upper boundary condition is still $p(x_h,t)=0$, but the correct boundary condition to implement for $x=x_l=0$ is the \textit{zero flux} condition (see \cite{feller})
+
+\noindent If Feller condition is not satisfied, the upper boundary condition is still $p(x_h,t)=0$, but for sufficient large $t$ the probability for the process $X_t$ to hit zero is material and the null Diricheliet boundary condition cannot be used for $x=x_l$. The correct boundary condition is the \textit{zero flux} condition implement at $x_l=0$ (see \cite{feller})
 \begin{equation}
 \label{eq:boundaryl}
    \lim_{x\rightarrow 0^+} \frac{\sigma^2}{2}(px)_x-\kappa(1-x)p = 0
 \end{equation}
-Since in general $p(0,t)$ can be large, the first equation of the system of ODEs \eqref{eq:sysode} cannot be eliminated and the contribution of the boundary term must be take into account in it. Because of boundary condition \eqref{eq:boundaryl} such contribution is
+The first equation of the system of ODEs \eqref{eq:sysode} cannot be eliminated and the contribution of the boundary term must be take into account in it. Because of boundary condition \eqref{eq:boundaryl} such contribution is
 $$
    -\lim_{x\rightarrow 0^+} \frac{\sigma^2}{2} ( x \, p)_x = 
     \lim_{x\rightarrow 0^+} \kappa(x-1)p=-\kappa \, p

@@ -20,6 +20,9 @@ function res=checkint()
   f=@(i,j,x) x .* x .* db{i}(x) .* db{j}(x);
   res=[res;checkfun("s",f,@smat)];
   
+  f=@(i,j,x) x .* b{i}(x) .* b{j}(x);
+  res=[res;checkfun("g",f,@gmat)];
+  
 endfunction
 
 

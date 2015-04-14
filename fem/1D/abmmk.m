@@ -14,7 +14,7 @@ function y=abmmk(x0,mu,sigma)
    %y.stiffness=@(x,dx,n,z)stiffness(x,dx,n,z,y); % default implementation
    y.stiffness=@(x,dx,n,z)auxstiff(x,dx,n,z,y); % specialized implementation
    
-   y.lowBoundary@nullBoundary
+   y.lowBoundary=@nullBoundary;
    
 endfunction
 

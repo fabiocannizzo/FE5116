@@ -1,4 +1,4 @@
-function y=ohpdf(x,t,model)
+function y=oupdf(x,t,model)
    x0=model.x0;
    k=model.kappa;
    s=model.sigma;

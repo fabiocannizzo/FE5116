@@ -1,0 +1,11 @@
+addpath('c:\nus\course3\octave')
+addpath('c:\nus\course3\octave\OctaveIntro')
+addpath('c:\nus\course3\octave\NumIntro')
+addpath('c:\nus\course3\octave\RootSearch')
+addpath('c:\nus\course3\octave\FiniteDiff')
+addpath('c:\nus\course3\octave\ODE')
+addpath('c:\nus\course3\octave\Quadrature')
+addpath('c:\nus\course3\octave\Interpolation')
+addpath('c:\workspace\Octave')
+PS1('>> ')
+format long

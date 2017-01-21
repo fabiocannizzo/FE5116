@@ -1,4 +1,4 @@
-function quadroottest()
+function unit_test_quadroot()
    
     res1 = min(quadroot(1,0,-4) == [2,-2]);
     res2 = min(quadroot(1,-3,2) == [2,1]);

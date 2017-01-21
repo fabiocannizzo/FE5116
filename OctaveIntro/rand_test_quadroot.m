@@ -1,4 +1,4 @@
-function quadrootproptest()
+function rand_test_quadroot()
    
     i=0;
     while (i++ < 100)

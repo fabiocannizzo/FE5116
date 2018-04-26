@@ -28,7 +28,7 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
   for i = [1:nT-1]
     % explicit scheme
     ps = ((eye(nS) + w*z) * ps')';
-    % linear boundary condition (zero curvature)
+    % Diricheliet boundary condition
     ps(1) = payoff(minS);
     ps(nS) = payoff(maxS); 
     ps = (m * ps')';

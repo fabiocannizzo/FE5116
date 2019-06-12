@@ -39,7 +39,7 @@ function X=gauss_partial(AB)
             AB(ri,colidx) -= AB(rp,colidx) * pivot;
         endfor
     endfor
-    X = AB(:,1:n) \ AB(:,n+1:m);
+    X = upper_triangular_solve(AB(:,1:n), AB(:,n+1:m));
 endfunction
 
 function X=gauss_total(A,B)

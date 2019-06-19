@@ -12,7 +12,7 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
   minS = spot * exp(drift - range);
 
   % equally spaced T and S dimensions
-  k = expiry / nT;
+  k = expiry / (nT - 1);
   h = (maxS-minS) / (nS-1);
   sgrid = minS + h * [0:nS-1]';
 

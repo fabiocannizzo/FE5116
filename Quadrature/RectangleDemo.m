@@ -11,11 +11,11 @@ function I=RectangleDemo( f, a, b, n )
    yi = f(xi);
 
    for i=1:length(xi)
-      xs = xi(i);
-      xe = xi(i)+h;
-      plot( xi(i), yi(i), 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r' );
-      plot( [xs, xs, xe, xe], [ 0, yi(i), yi(i), 0 ], 'r' );
-      bar( xi(i)+h/2, yi(i), h/2, 'g' );
+	  xs = xi(i);
+	  xe = xi(i)+h;
+	  plot( xi(i), yi(i), 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r' );
+	  plot( [xs, xs, xe, xe], [ 0, yi(i), yi(i), 0 ], 'r' );
+	  bar( xi(i)+h/2, yi(i), h/2, 'g' );
    end
 
    hold off

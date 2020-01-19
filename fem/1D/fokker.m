@@ -18,14 +18,14 @@ function [x,t,p,s]=fokker(model,x,ts,tk)
   % add back first and last variables
   z=zeros(1,columns(p));
   if (zeroL)
-     p=[z;p;z];
+	 p=[z;p;z];
   else
-     p=[p;z];
+	 p=[p;z];
   end
 
   % compute integrals
   if (nargout>3),
-     s=simpson(x,p);
+	 s=simpson(x,p);
   end
 
 

@@ -3,22 +3,22 @@
 ## the value of the same call computed using the binomial tree
 function europeanBinomTest( spot, strike, rf, yield, vol, T, N )
 
-    % init with the right size to avood memory reallocation every time a new element is appended
-    binom = zeros(N,1);
+	% init with the right size to avood memory reallocation every time a new element is appended
+	binom = zeros(N,1);
 
-    % price on tree
+	% price on tree
 	for i= 1:N
 		[ d, u, q ] = parametersBinomGBMEqProb( rf, yield, vol, T, i );
 		payoff=@(S) callPayoff( S, strike );
 		binom(i) = europeanBinomialPricer( d, u, q, T, i, rf, spot, payoff );
 	end
 
-    % analytic price
+	% analytic price
 	fwd = spot * exp( ( rf - yield ) * T );
 	discountFactor = exp(-rf * T);
 	analytic = discountFactor * black(fwd, strike, vol, T, true);
 
-    %plot
+	%plot
 	plot( [1:N]', [ ones(N,1)*analytic, binom ] );
 
 

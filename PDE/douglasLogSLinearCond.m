@@ -27,11 +27,11 @@ function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, p
   % set up the matrix z
   z = zeros(nS, nS);
   row = [ -k * ((mu - sig2 / 2) / h / 2) + k * sig2 / (2 * h * h)
-          -k * r - k * sig2 / h / h
-          k * (mu - sig2 / 2) / (2 * h) + k * sig2 / 2 / h / h
-        ]';
+		  -k * r - k * sig2 / h / h
+		  k * (mu - sig2 / 2) / (2 * h) + k * sig2 / 2 / h / h
+		]';
   for i = [2:nS-1]
-    z(i, i-1:i+1) = row;
+	z(i, i-1:i+1) = row;
   end
 
   m1 = eye(nS) - (1-w) * z;
@@ -57,32 +57,32 @@ function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, p
   ps = exerciseValue;
 
   if (nargout == 3)
-      vgrid = zeros(nS, nT);
-      vgrid(:,nT) = exerciseValue;
+	  vgrid = zeros(nS, nT);
+	  vgrid(:,nT) = exerciseValue;
   end
 
   for i = [1:nT-1]
   % explicit scheme step
-    ps = m2 * ps;
+	ps = m2 * ps;
 
-    % augment ps vector with Diricheliet boundary condition
-    ps(1) = 0;
-    ps(nS) = 0;
+	% augment ps vector with Diricheliet boundary condition
+	ps(1) = 0;
+	ps(nS) = 0;
 
-    % solve system using l, u and p matrices
-    % we use linsolve so that we can hint to the solver that the
-    % matrices are triangular, does avoiding unnecessary checks
-    % (see linsolve documentation)
-    b = p * ps; % permute right hand side vector
-    z = linsolve(l, b, l_hint);    % first step of LU solution
-    ps = linsolve(u, z, u_hint);   % second step of LU solution
+	% solve system using l, u and p matrices
+	% we use linsolve so that we can hint to the solver that the
+	% matrices are triangular, does avoiding unnecessary checks
+	% (see linsolve documentation)
+	b = p * ps; % permute right hand side vector
+	z = linsolve(l, b, l_hint);    % first step of LU solution
+	ps = linsolve(u, z, u_hint);   % second step of LU solution
 
-    % check for American exercise
-    ps = max(ps, exerciseValue);
+	% check for American exercise
+	ps = max(ps, exerciseValue);
 
-    if (nargout == 3)
-        vgrid(:, nT - i) = ps;
-    end
+	if (nargout == 3)
+		vgrid(:, nT - i) = ps;
+	end
 
   end
 

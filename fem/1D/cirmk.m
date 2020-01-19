@@ -16,9 +16,9 @@ function y=cirmk(x0,kappa,theta,sigma)
    y.stiffness=@(x,dx,n,z)priv_stiffness(x,dx,n,z,y); % specialized implementation
    feller=2*kappa*theta>sigma*sigma;
    if (feller)
-      y.lowBoundary=@nullBoundary;
+	  y.lowBoundary=@nullBoundary;
    else
-      y.lowBoundary=@(x,F)lowBoundary(x,F,kappa);
+	  y.lowBoundary=@(x,F)lowBoundary(x,F,kappa);
    end
 
 
@@ -44,8 +44,8 @@ function y=priv_stiffness(x,dx,n,z,cf)
 
 function [F,flag]=lowBoundary(x,F,kappa)
    if (x(1)>0)
-      flag=true;
+	  flag=true;
    else
-      flag=false;
-      F(1,1)-=kappa;
+	  flag=false;
+	  F(1,1)-=kappa;
    end

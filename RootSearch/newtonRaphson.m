@@ -14,11 +14,11 @@ function [x,h] = newtonRaphson( f, fp, x, xAcc, nIter )
 
 	for i= 1:nIter  # the limit on nIter is a guard for infinite loops
 
-        xOld = x;
-        x = x - f( x ) / fp( x ); # update x
+		xOld = x;
+		x = x - f( x ) / fp( x ); # update x
 		h(i,:)=[i, x]; # unnecessary, just for display
 
-        # exit criteria on xAcc. we could also have on yAcc
+		# exit criteria on xAcc. we could also have on yAcc
 		if ( abs( x - xOld ) < xAcc )
 			found = 1;
 			break;

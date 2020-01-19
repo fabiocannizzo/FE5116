@@ -7,6 +7,6 @@
 ## a : acceleration (scalar)
 
 function space = newtonODEExact( t, y0, a )
-    space = y0(1) + y0(2)*t + (0.5*a)*t.*t;
+	space = y0(1) + y0(2)*t + (0.5*a)*t.*t;
 
 

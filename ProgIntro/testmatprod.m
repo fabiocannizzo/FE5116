@@ -6,7 +6,6 @@ function testmatprod(n)
 		if(!ok)
 			disp('matprod test failed'),
 			error( x )
-		endif
-	endfor
+		end
+	end
 	disp('matprodtest succsses')
-endfunction

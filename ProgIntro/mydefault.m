@@ -3,7 +3,6 @@ function z=mydefault(x,y)
 		error('at least one argument is necessary');
 	elseif (nargin==1)
 	  	   z = x+2;
-	else 
+	else
 	       z = x+y;
-	endif   
-endfunction
+	end

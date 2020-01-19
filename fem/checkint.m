@@ -1,29 +1,29 @@
 function res=checkint()
   [b,db]=mkBasis();
-  
+
   res=[];
   f=@(i,j,x) b{i}(x) .* b{j}(x);
-  res=[res;checkfun("i",f,@imat)];
-  
+  res=[res;checkfun('i',f,@imat)];
+
   f=@(i,j,x) db{i}(x) .* b{j}(x);
-  res=[res;checkfun("j",f,@jmat)];
-  
+  res=[res;checkfun('j',f,@jmat)];
+
   f=@(i,j,x) db{i}(x) .* db{j}(x);
-  res=[res;checkfun("k",f,@kmat)];
-  
+  res=[res;checkfun('k',f,@kmat)];
+
   f=@(i,j,x) x .* db{i}(x) .* db{j}(x);
-  res=[res;checkfun("q",f,@qmat)];
-  
+  res=[res;checkfun('q',f,@qmat)];
+
   f=@(i,j,x) x .* db{i}(x) .* b{j}(x);
-  res=[res;checkfun("r",f,@rmat)];
-  
+  res=[res;checkfun('r',f,@rmat)];
+
   f=@(i,j,x) x .* x .* db{i}(x) .* db{j}(x);
-  res=[res;checkfun("s",f,@smat)];
-  
+  res=[res;checkfun('s',f,@smat)];
+
   f=@(i,j,x) x .* b{i}(x) .* b{j}(x);
-  res=[res;checkfun("g",f,@gmat)];
-  
-endfunction
+  res=[res;checkfun('g',f,@gmat)];
+
+
 
 
 function res=checkfun(name,f,g)
@@ -37,10 +37,10 @@ function res=checkfun(name,f,g)
          if (abs(s-n)>1e-5)
             res=[res; [name,' ', num2str(i-1),' ',num2str(j-1),' s=',num2str(s),' n=',num2str(n)]
                 ];
-         endif
-      endfor
-   endfor
+         end
+      end
+   end
 
-endfunction
+
 
 

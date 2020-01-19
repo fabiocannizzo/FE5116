@@ -9,10 +9,10 @@ function p = black( f, k, sigma, t, call )
 	stdev = sigma * sqrt( t );
 	d1 = log( f / k ) / stdev  + 0.5 * stdev;
 	d2 = d1 - stdev;
-	p = f * stdnormal_cdf( d1 ) - k * stdnormal_cdf( d2 ); 
-	
-	if ( !call ) 
+	p = f * stdnormal_cdf( d1 ) - k * stdnormal_cdf( d2 );
+
+	if ( !call )
 		p = p - ( f - k )
-	endif
-	
-endfunction
+	end
+
+

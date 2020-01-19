@@ -11,5 +11,5 @@ function sum=kahan(data)
         c = (t - sum) - y;  # (t - sum) recovers the high-order part of y; subtracting y recovers -(low part of y)
         sum = t;            # Algebraically, c should always be zero. Beware eagerly optimising compilers!
         # Next time around, the lost low part will be added to y in a fresh attempt.
-    endfor
-endfunction
+    end
+

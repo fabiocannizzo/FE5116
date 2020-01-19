@@ -32,7 +32,7 @@ function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, p
         ]';
   for i = [2:nS-1]
     z(i, i-1:i+1) = row;
-  endfor
+  end
 
   m1 = eye(nS) - (1-w) * z;
 
@@ -59,7 +59,7 @@ function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, p
   if (nargout == 3)
       vgrid = zeros(nS, nT);
       vgrid(:,nT) = exerciseValue;
-  endif
+  end
 
   for i = [1:nT-1]
   % explicit scheme step
@@ -82,9 +82,9 @@ function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, p
 
     if (nargout == 3)
         vgrid(:, nT - i) = ps;
-    endif
+    end
 
-  endfor
+  end
 
-  pv = interp1( sgrid, ps, spot, "linear");
-endfunction
+  pv = interp1( sgrid, ps, spot, 'linear');
+

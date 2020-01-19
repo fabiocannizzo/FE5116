@@ -1,7 +1,7 @@
 function preorder_demo()
    % every row contains: value left right
    % 0 means no child
-   % tree root in the first row 
+   % tree root in the first row
    tree = [
         1 2 3
         2 4 0
@@ -14,4 +14,4 @@ function preorder_demo()
 
     % visit in preorder
     preorder(tree)
-endfunction
+

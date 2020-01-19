@@ -5,6 +5,5 @@ function s=simpson(v,p)
    while (i<n),
       w(i:i+2)+=[1 4 1]*(v(i+2)-v(i))/6;
       i+=2;
-   endwhile
+   end
    s=w*p;
-endfunction

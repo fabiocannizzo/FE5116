@@ -12,9 +12,9 @@ function price = black (F, K, T, r, vol)
    nd1 = cnorm(d1);
    nd2 = cnorm(d2);
    price = B * ( F * nd1 - K * nd2 );
-endfunction
+
 
 % instead of this function, we could install the package nan and use normcdf
 function y=cnorm(x)
   y = 0.5 * (1 + erf(x / sqrt(2)));
-endfunction
+

@@ -3,7 +3,7 @@ function testmatprod(n)
 	for i=1:n,
 		x = rand(myrand(),myrand());
 		ok = sum(sum(abs((matprod(x,x') - x*x')))) < 1e-14;
-		if(!ok)
+		if(~ok)
 			disp('matprod test failed'),
 			error( x )
 		end

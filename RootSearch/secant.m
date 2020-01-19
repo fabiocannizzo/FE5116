@@ -28,7 +28,7 @@ function [x1,h] = secant( f, x0, x1, xAcc, nIter )
 		 fx0 = fx1;    % update fx0
 	end
 
-	if( !found ), error( 'Maximum number of iterations exceeded ' ); end
+	if( ~found ), error( 'Maximum number of iterations exceeded ' ); end
 
 
 

@@ -2,8 +2,8 @@
 function Exercise2
 
 	x= 1.0;
-	printf( 'sin(0.5) taylor %g\n', mySin1( 1.0 ) );
-	printf( 'sin(0.5) built-in %g\n', sin( 1.0 ) );
+	fprintf( 'sin(0.5) taylor %g\n', mySin1( 1.0 ) );
+	fprintf( 'sin(0.5) built-in %g\n', sin( 1.0 ) );
 
 	x = [-pi:2*pi/1000:pi];
 	y1 = mySin1( x );

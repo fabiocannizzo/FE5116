@@ -2,8 +2,8 @@
 % Demo input/output arguments handling.
 function [u, v, w]= arguments( x, y, z )
 
-	printf( 'The number of input arguments is : %d\n', nargin );
-	printf( 'The number of output arguments requested is : %d\n', nargout );
+	fprintf( 'The number of input arguments is : %d\n', nargin );
+	fprintf( 'The number of output arguments requested is : %d\n', nargout );
 
 
 	if ( nargin == 0 )

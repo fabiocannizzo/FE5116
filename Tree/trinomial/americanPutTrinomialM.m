@@ -1,7 +1,7 @@
-## valuation of an american put option in a trinomial tree
-## @d@, @m@, @u@ are returns over a timesptep, on down-middle-up nodes, @pm@ amd @pu@ are probabilities of up and middle nodes
-## @N@ is the number of steps, @rf@ the risk-free rate, @T@ the option maturity
-## @spot@ the current spot level and @strike@ is the strike
+% valuation of an american put option in a trinomial tree
+% @d@, @m@, @u@ are returns over a timesptep, on down-middle-up nodes, @pm@ amd @pu@ are probabilities of up and middle nodes
+% @N@ is the number of steps, @rf@ the risk-free rate, @T@ the option maturity
+% @spot@ the current spot level and @strike@ is the strike
 function val = americanPutTrinomialM( u, m, d, pm, pu, N, rf, T, spot, strike )
 	ratioMD = m / d;
 	ratiouM = u / m;

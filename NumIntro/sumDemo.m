@@ -1,7 +1,7 @@
-## dec2bin
-##
-## Author: Fabio Cannizzo
-##
+% dec2bin
+%
+% Author: Fabio Cannizzo
+%
 
 function r = sumDemo (n)
 	r=[single([1:n])',single(zeros(n,4))],

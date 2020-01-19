@@ -1,5 +1,5 @@
-## arguments( x, y, z )
-## Demo input/output arguments handling.
+% arguments( x, y, z )
+% Demo input/output arguments handling.
 function [u, v, w]= arguments( x, y, z )
 
 	printf( 'The number of input arguments is : %d\n', nargin );

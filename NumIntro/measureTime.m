@@ -1,15 +1,15 @@
-##
-## Author: Fabio Cannizzo
-##
+%
+% Author: Fabio Cannizzo
+%
 
 function dt=measureTime(fun, nRepeat, dryRun, args)
-	# dry run: one-off init costs (e.g. loading DLL)
+	% dry run: one-off init costs (e.g. loading DLL)
 	if (dryRun), fun(args); end
 
 	tStart=time();
-	# total cost of the loop is nRepeat*costOf(fun)
-	# if nRepeat is large enough, this will dominate on the cost of time()
-	# and will be material with respect to the accuracy ot time()
+	% total cost of the loop is nRepeat*costOf(fun)
+	% if nRepeat is large enough, this will dominate on the cost of time()
+	% and will be material with respect to the accuracy ot time()
 	for i=1:nRepeat,
 		fun(args);
 	end

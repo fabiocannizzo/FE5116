@@ -1,5 +1,5 @@
-## @americanTrinomTest@ plots the value in the trinomial tree of the american put option option in Black-Scholes model against
-## the value of the same put, on a binomial tree
+% @americanTrinomTest@ plots the value in the trinomial tree of the american put option option in Black-Scholes model against
+% the value of the same put, on a binomial tree
 function americanTrinomTest( spot, strike, rf, vol, T, N )
 
 	yield = 0.0;

@@ -1,18 +1,18 @@
-## newtonODEExample
-##
-## Author: Fabio Cannizzo
-##
-## r = newtonODEExample(t0, t1, y0, a, n )
-##
-## t1 : initial time
-## t1 : final time
-## y0 : initial [space,velocity]
-## a : acceleration (scalar)
-## n  : number of intervals
+% newtonODEExample
+%
+% Author: Fabio Cannizzo
+%
+% r = newtonODEExample(t0, t1, y0, a, n )
+%
+% t1 : initial time
+% t1 : final time
+% y0 : initial [space,velocity]
+% a : acceleration (scalar)
+% n  : number of intervals
 
 function res = newtonODEExample( t0, t1, y0, a, n )
 
-	## create temporary handle pre-applying the argument a
+	% create temporary handle pre-applying the argument a
 	tempODE = @(t,y)  newtonODE( t,y, a)
 
 	[t,y] = euler(@tempODE, y0, t0, t1, n);

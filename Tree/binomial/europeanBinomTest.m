@@ -1,6 +1,6 @@
 
-## @europeanBinomTest@ plots the analytic value of the call option in Black-Scholes model against
-## the value of the same call computed using the binomial tree
+% @europeanBinomTest@ plots the analytic value of the call option in Black-Scholes model against
+% the value of the same call computed using the binomial tree
 function europeanBinomTest( spot, strike, rf, yield, vol, T, N )
 
 	% init with the right size to avood memory reallocation every time a new element is appended

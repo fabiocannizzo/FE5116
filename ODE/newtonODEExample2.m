@@ -1,23 +1,23 @@
-## Author: Fabio Cannizzo
-##
-## newtonODEExample2.m
-##
-## r = newtonODEExample2(t0, t1, y0, a, nPower )
-##
-## t1 : initial time
-## t1 : final time
-## y0 : initial [space,velocity]
-## a : acceleration (scalar)
-## nPower : min time step
+% Author: Fabio Cannizzo
+%
+% newtonODEExample2.m
+%
+% r = newtonODEExample2(t0, t1, y0, a, nPower )
+%
+% t1 : initial time
+% t1 : final time
+% y0 : initial [space,velocity]
+% a : acceleration (scalar)
+% nPower : min time step
 
 function res = newtonODEExample2( t0, t1, y0, a, np )
 
-	## create temporary handle pre-applying the argument a
+	% create temporary handle pre-applying the argument a
 	tempODE = @(t,y)  newtonODE( t,y, a)
 
 	s = newtonODEExact([t1], y0, a);
 	n = 2*10.^[0:1:np];
-	r = zeros(np,1);  ## allocate memory
+	r = zeros(np,1);  % allocate memory
 	for i=[1:1:length(n)],
 		[ 'iteration: ', num2str(i), ',  nSteps: ', num2str(n(i))],
 		[ts,y] = euler(@tempODE, y0, t0, t1, n(i) );

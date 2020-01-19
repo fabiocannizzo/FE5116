@@ -13,7 +13,7 @@ function [I,n] = AdaptiveSimpson( f, a, b, acc )
 
 function [I,n]=RecursiveSimpson(f, a, c, b, fa, fc, fb, h, S1, acc)
 
-   # FIXME: we do not have a guard on minimum size of the interval (i.e. maximum depth or recursion), but we should!
+   % FIXME: we do not have a guard on minimum size of the interval (i.e. maximum depth or recursion), but we should!
 
    c1 = a+h;
    c2 = c+h;
@@ -24,7 +24,7 @@ function [I,n]=RecursiveSimpson(f, a, c, b, fa, fc, fb, h, S1, acc)
    S22 = SimpsonStep( fc, fc2, fb, h );
    S2 = S21+S22;
 
-   #keyboard
+   %keyboard
 
    if ( abs( S2 - S1 ) > 15*acc )
 	   [S21,n1] = RecursiveSimpson( f, a, c1, c, fa, fc1, fc, h/2, S21, acc/2 );

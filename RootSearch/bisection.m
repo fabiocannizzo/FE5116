@@ -1,13 +1,13 @@
-## Author: Fabio Cannizzo
-##
-## bisection.m
-##
-## res = bisection (f, a, b, eps )
-##
-## f   : function handle
-## a   : begin of interval
-## b   : end of interval
-## eps : accuracy
+% Author: Fabio Cannizzo
+%
+% bisection.m
+%
+% res = bisection (f, a, b, eps )
+%
+% f   : function handle
+% a   : begin of interval
+% b   : end of interval
+% eps : accuracy
 
 function [c,x] = bisection( f, a, b, eps )
 	fa = f(a);

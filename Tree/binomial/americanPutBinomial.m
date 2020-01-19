@@ -6,8 +6,8 @@ function val = americanPutBinomial( d, u, p, T, N, rf, spot, strike )
 
 	v = zeros( N + 1 );
 
-	price = spot * d ^ N; ## price corresponding to state j = 1
-	lastLowest = price; ## lowest price in this time step
+	price = spot * d ^ N; % price corresponding to state j = 1
+	lastLowest = price; % lowest price in this time step
 
 	for j = 1:N+1
 		v( j ) = putPayoff( price, strike );

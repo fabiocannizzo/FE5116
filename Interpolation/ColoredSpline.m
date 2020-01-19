@@ -1,6 +1,6 @@
 function ColoredSpline
 
-# Cubic Spline for 12 nodes and 1st Condition:S1=0 and S12=0.
+% Cubic Spline for 12 nodes and 1st Condition:S1=0 and S12=0.
 x=[0.1 1.1  1.6  2.4  2.5  4.1  5.2  6.1  6.6  7.1  8.2  9.1];
 y=[1.9 7.9 24.9 24.9 34.9 42.7 29.7 49.8 36.1 23.7 13.0 20.5];
 N=length(x);                %Number of given Nodes
@@ -14,7 +14,7 @@ if(N<4)
 	return;
 end
 
-# different Colors for 11 spline curves
+% different Colors for 11 spline curves
 colors=zeros(11,3);
 colors(1,:)=[1 0 0];
 colors(2,:)=[0,1,0];
@@ -28,7 +28,7 @@ colors(9,:)=[0.9,0,0.9];
 colors(10,:)=0.7;
 colors(11,:)=[0,0,0];
 
-# Data Definitions and initionalization
+% Data Definitions and initionalization
 sh=diff(x);
 hMat=zeros(N-2);            %Coefficient Matrix for Linear Combination of....
 							%second order derivatives (S1, S1, S2 ,..... S12)
@@ -38,7 +38,7 @@ hMat=zeros(N-2);            %Coefficient Matrix for Linear Combination of....
 S=zeros(N,1);               %S contains Second order Derivative values at 12 Nodes
 M=50;                       %Points on a single Spline
 
-# Calculation of 10x10 Coefficient Matrix and the Column Matrix consisting of divided differences
+% Calculation of 10x10 Coefficient Matrix and the Column Matrix consisting of divided differences
 h=diff(x);
 hMat(1,1)=2*(h(1)+h(2));hMat(1,2)=h(2);
 for n=2:N-3
@@ -50,7 +50,7 @@ divdif=diff(y)./diff(x);
 dMat=6*(diff(divdif))';
 S(2:N-1)=hMat\dMat;
 
-#Calculation of 11 (N-1) Cubic curves' Coefficients
+%Calculation of 11 (N-1) Cubic curves' Coefficients
 a=zeros(1,N-1);
 b=zeros(1,N-1);
 c=zeros(1,N-1);
@@ -62,7 +62,7 @@ for n=1:N-1
 	d(n)=y(n);
 end
 
-# Calculation of points for each of 11(N-1) cubic curves.
+% Calculation of points for each of 11(N-1) cubic curves.
 %M is the number of points in one curve
 X=zeros(N-1,M);
 Y=zeros(N-1,M);
@@ -71,7 +71,7 @@ for n=1:N-1
 	Y(n,:)=a(n)*(X(n,:)-x(n)).^3+b(n)*(X(n,:)-x(n)).^2+c(n)*(X(n,:)-x(n))+d(n);
 end
 
-# Graph of cubic spline (N-1 cubic curves)
+% Graph of cubic spline (N-1 cubic curves)
 hold on;
 k=1;
 for n=1:N-1

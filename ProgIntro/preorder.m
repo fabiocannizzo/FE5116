@@ -8,11 +8,11 @@ function r = inner_preorder(m, row, v)
 	left = m(row,2);
 	right = m(row,3);
 
-	if (left != 0)
+	if (left ~= 0)
 		r = inner_preorder(m, left, r);
 	end
 
-	if(right !=0)
+	if(right ~=0)
 		r = inner_preorder(m, right, r);
 	end
 

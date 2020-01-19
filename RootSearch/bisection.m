@@ -17,7 +17,7 @@ function [c,x] = bisection( f, a, b, eps )
 	while (b-a > eps)
 		c  = (a+b)/2;
 		fc = f(c);
-		x(i,:)=[i, c, a, b, b-a]; i++;
+		x(i,:)=[i, c, a, b, b-a]; i=i+1;
 		if (fc*fa<0),
 		   b = c;
 		   fb = fc;

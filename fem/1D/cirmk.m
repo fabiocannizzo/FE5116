@@ -47,5 +47,5 @@ function [F,flag]=lowBoundary(x,F,kappa)
 	  flag=true;
    else
 	  flag=false;
-	  F(1,1)-=kappa;
+	  F(1,1)=F(1,1) - kappa;
    end

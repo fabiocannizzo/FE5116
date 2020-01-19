@@ -31,9 +31,9 @@ function [c, x] = regulaFalsi( f, a, b, yAcc )
 		else
 		   b  = c;
 		   fb = fc;
-		end
+        end
 
-		x(iter,:)=[iter, c]; iter++;  % unnecessary, just for display
+		x(iter,:)=[iter, c]; iter=iter+1;  % unnecessary, just for display
 
 	until ( abs(fc) < yAcc || cOld == c ) % Exit criteria is on yAcc.
 

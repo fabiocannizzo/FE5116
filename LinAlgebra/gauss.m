@@ -28,15 +28,15 @@ function X=gauss_partial(AB)
 		% in the lower part of column m
 		[mx, rm] = max(abs(AB(rp:n, rp)));
 		colidx = uint32(rp:m);
-		if (rm != 1)
-			rm += rp - 1;
+		if (rm ~= 1)
+			rm = rm + rp - 1;
 			% move row rm to pivot position by swapping rows r and rm
 			AB([rp,rm],colidx) = AB([rm,rp],colidx);
 		end
 		% reduce rows
 		for ri = rp+1:n
 			pivot = AB(ri,rp) / AB(rp,rp);
-			AB(ri,colidx) -= AB(rp,colidx) * pivot;
+			AB(ri,colidx) = AB(ri,colidx) - AB(rp,colidx) * pivot;
 		end
 	end
 	X = upper_triangular_solve(AB(:,1:n), AB(:,n+1:m));

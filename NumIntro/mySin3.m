@@ -11,9 +11,9 @@ function sinx = mySin3( x )
 
 	do
 		newsinx = sinx;
-		n += 2;
-		aux *=  (-x2) / ( n - 1 ) / n; % term of order n
-		sinx += aux; % addition of the term to the series
+		n = n + 2;
+		aux = aux * (-x2) / ( n - 1 ) / n; % term of order n
+		sinx = sinx + aux; % addition of the term to the series
 	until newsinx == sinx % stop when term computed is less than machine epsilon
 
 

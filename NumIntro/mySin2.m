@@ -12,8 +12,8 @@ function sinx = mySin2( x, nTerms )
 
 	for i = 2:nTerms
 		n = 2 * i - 1;
-		aux *=  x2 / (( n - 1 ) * n); % term of order 2i-1
-		sinx += aux; % addition of the term to the series
+		aux = aux * x2 / (( n - 1 ) * n); % term of order 2i-1
+		sinx = sinx + aux; % addition of the term to the series
 	end
 
 

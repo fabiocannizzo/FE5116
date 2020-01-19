@@ -1,7 +1,7 @@
 function rand_test_quadroot()
 
 	i=0;
-	while (i++ < 100)
+	while (i < 100)
 		z = sort(10*rand(1,2));
 		a = 4*rand(1,1);
 		c = a*z(1)*z(2);
@@ -9,15 +9,17 @@ function rand_test_quadroot()
 
 		res = sort( quadroot(a,b,c) );
 
-		%ok = max(z-res) < 1e-7;
-		ok = max(z-res) == 1;
+        % if we check for equality, it always fail
+		ok = max(z-res) < 1e-7;
+		%ok = max(z-res) == 1;
 
 		if ( ~ok )
 			[a,b,c],
 			z,
 			res,
 		   error('Houston, we have a problem')
-		end
+        end
+        i=i+1;
 	end
 
-	display('test pass')
+	disp('test pass')

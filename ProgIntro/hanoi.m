@@ -26,14 +26,14 @@ function moves = hanoi(n, from, to, via)
 
 % recusice function which performs and logs all necessary moves
 function [moves, data] = move(n, from, to, via, data, moves)
-   m = rows(data);
+   [m,nc] = size(data);
    if(n == 1)
 	   nDiscsInColFrom = data(m, from);
 	   nDiscsInColTo = data(m, to);
 	   discToMove = data(nDiscsInColFrom, from);
 	   data(nDiscsInColFrom, from) = 0;
-	   data(m, from)--;
-	   ++nDiscsInColTo;
+	   data(m, from) = data(m, from) - 1;
+	   nDiscsInColTo = nDiscsInColTo +1;
 	   data(m, to) = nDiscsInColTo;
 	   data(nDiscsInColTo, to) = discToMove;
 	   moves = [ moves;

@@ -27,13 +27,13 @@ function [I,n]=RecursiveSimpson(f, a, c, b, fa, fc, fb, h, S1, acc)
    #keyboard
 
    if ( abs( S2 - S1 ) > 15*acc )
-       [S21,n1] = RecursiveSimpson( f, a, c1, c, fa, fc1, fc, h/2, S21, acc/2 );
-       [S22,n2] = RecursiveSimpson( f, c, c2, b, fc, fc2, fb, h/2, S22, acc/2 );
-       I = S21+S22;
-       n = 2 + n1 + n2;
+	   [S21,n1] = RecursiveSimpson( f, a, c1, c, fa, fc1, fc, h/2, S21, acc/2 );
+	   [S22,n2] = RecursiveSimpson( f, c, c2, b, fc, fc2, fb, h/2, S22, acc/2 );
+	   I = S21+S22;
+	   n = 2 + n1 + n2;
    else
-       I = (16*S2-S1)/15;
-       n = 2;
+	   I = (16*S2-S1)/15;
+	   n = 2;
    end
 
 

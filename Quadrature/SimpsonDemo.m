@@ -15,12 +15,12 @@ function I=SimpsonDemo( f, a, b, n )
    plot( xi, yi, 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r', 'linestyle', 'none' );
 
    for i=1:2:length(xi)-1
-      xx = xi(i:i+2)'; yy=yi(i:i+2)';
-      p = vander(xx) \ yy;
-      xxx = [xx(1):(xx(3)-xx(1))/20:xx(3)];
-      yyy = polyval( p, xxx );
+	  xx = xi(i:i+2)'; yy=yi(i:i+2)';
+	  p = vander(xx) \ yy;
+	  xxx = [xx(1):(xx(3)-xx(1))/20:xx(3)];
+	  yyy = polyval( p, xxx );
 
-      area( xxx, yyy, 'facecolor', 'g', 'edgecolor', 'r' );
+	  area( xxx, yyy, 'facecolor', 'g', 'edgecolor', 'r' );
    end
 
    hold off

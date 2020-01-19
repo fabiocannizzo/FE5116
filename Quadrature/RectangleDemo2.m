@@ -20,12 +20,12 @@ function I=RectangleDemo2( f, a, b, n )
    xi = xi(1:2:2*n+1);
    yi = yi(1:2:2*n+1);
    for i=1:n
-      xs = xi(i);
-      xe = xi(i)+h;
-      %plot( xi(i), yi(i), 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r' );
-      plot( [xs, xs, xe, xe], [ 0, bh(i), bh(i), 0 ], 'r' );
-      if i==2, c='g', else c='c'; end,
-      bar( xi(i)+h/2, bh(i), h/2, c );
+	  xs = xi(i);
+	  xe = xi(i)+h;
+	  %plot( xi(i), yi(i), 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r' );
+	  plot( [xs, xs, xe, xe], [ 0, bh(i), bh(i), 0 ], 'r' );
+	  if i==2, c='g', else c='c'; end,
+	  bar( xi(i)+h/2, bh(i), h/2, c );
    end
 
    hold off

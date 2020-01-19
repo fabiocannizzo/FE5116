@@ -9,7 +9,7 @@ function sinx = mySin6( x )
 
 	if ( x > halfPi )
 		sinx = mySin7( pi - x );
- 	elseif ( x < -halfPi )
+	elseif ( x < -halfPi )
 		sinx = -mySin7( pi + x );
 	else
 		sinx = mySin7( x );

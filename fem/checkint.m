@@ -30,15 +30,15 @@ function res=checkfun(name,f,g)
    ['checking: ', name],
    res=[];
    for i=1:3,
-      for j=1:3,
-         h=@(x) f(i,j,x);
-         n=quadgk(h,0,1,1e-6);
-         s=g(i,j);
-         if (abs(s-n)>1e-5)
-            res=[res; [name,' ', num2str(i-1),' ',num2str(j-1),' s=',num2str(s),' n=',num2str(n)]
-                ];
-         end
-      end
+	  for j=1:3,
+		 h=@(x) f(i,j,x);
+		 n=quadgk(h,0,1,1e-6);
+		 s=g(i,j);
+		 if (abs(s-n)>1e-5)
+			res=[res; [name,' ', num2str(i-1),' ',num2str(j-1),' s=',num2str(s),' n=',num2str(n)]
+				];
+		 end
+	  end
    end
 
 

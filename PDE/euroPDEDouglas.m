@@ -22,9 +22,9 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
   % set up the matrix z
   z = zeros(nS, nS);
   for i = [2:nS-1]
-    z(i, i-1) = - (mu - sig2 * sgrid(i) / h) * k * sgrid(i) / (2 * h); % Ai
-    z(i, i) = - k * sig2 * sgrid(i) * sgrid(i) / (h * h) - k * r; % Bi
-    z(i, i+1) = (mu + sigma * sigma * sgrid(i) / h) * k * sgrid(i) / (2 * h);  % Ci
+	z(i, i-1) = - (mu - sig2 * sgrid(i) / h) * k * sgrid(i) / (2 * h); % Ai
+	z(i, i) = - k * sig2 * sgrid(i) * sgrid(i) / (h * h) - k * r; % Bi
+	z(i, i+1) = (mu + sigma * sigma * sgrid(i) / h) * k * sgrid(i) / (2 * h);  % Ci
   end
 
   m1 = eye(nS) - (1-w) * z;
@@ -44,19 +44,19 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
 
   for i = [1:nT-1]
   % explicit scheme step
-    ps = m2 * ps;
+	ps = m2 * ps;
 
-    % augment ps vector with Diricheliet boundary condition
-    ps(1) = payoff(minS);
-    ps(nS) = payoff(maxS);
+	% augment ps vector with Diricheliet boundary condition
+	ps(1) = payoff(minS);
+	ps(nS) = payoff(maxS);
 
-    % solve system using l, u and p matrices
-    % we use linsolve so that we can hint to the solver that the
-    % matrices are triangular, does avoiding unnecessary checks
-    % (see linsolve documentation)
-    b = p * ps; % permute right hand side vector
-    z = linsolve(l, b, l_hint);    % first step of LU solution
-    ps = linsolve(u, z, u_hint);   % second step of LU solution
+	% solve system using l, u and p matrices
+	% we use linsolve so that we can hint to the solver that the
+	% matrices are triangular, does avoiding unnecessary checks
+	% (see linsolve documentation)
+	b = p * ps; % permute right hand side vector
+	z = linsolve(l, b, l_hint);    % first step of LU solution
+	ps = linsolve(u, z, u_hint);   % second step of LU solution
   end
 
   pv = interp1( sgrid, ps, spot, 'linear');

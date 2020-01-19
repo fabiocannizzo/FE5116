@@ -11,17 +11,17 @@
 ## and plot the errors in logarithmc scale.
 
 function firstDeriv1 ( f, fp, fn, x, hMin, hMax )
-    y  = f(x);
-    hs = exp( log(hMin):(log(hMax)-log(hMin))/500:log(hMax) );
-    xp = x+hs; hss = xp-x;
+	y  = f(x);
+	hs = exp( log(hMin):(log(hMax)-log(hMin))/500:log(hMax) );
+	xp = x+hs; hss = xp-x;
 
-    rx = (f(xp)-y)./hss;                     ## right estimator
-    yp = fp(x) * ones(1, length(hs));  # analytical value (turned into a vector)
+	rx = (f(xp)-y)./hss;                     ## right estimator
+	yp = fp(x) * ones(1, length(hs));  # analytical value (turned into a vector)
 
-    loglog( hs, abs(rx-yp) )
-    xlabel('h')
-    ylabel('error')
-    title(['Error for derivative of ', fn, ' in x=', num2str(x) ])
+	loglog( hs, abs(rx-yp) )
+	xlabel('h')
+	ylabel('error')
+	title(['Error for derivative of ', fn, ' in x=', num2str(x) ])
 
 
 

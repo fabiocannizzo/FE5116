@@ -13,7 +13,7 @@ function I=TrapezoidDemo( f, a, b, n )
    plot( xi, yi, 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r', 'linestyle', 'none' );
 
    for i=1:length(xi)-1
-      area( xi(i:i+1), yi(i:i+1), 'facecolor', 'g', 'edgecolor', 'r' );
+	  area( xi(i:i+1), yi(i:i+1), 'facecolor', 'g', 'edgecolor', 'r' );
    end
 
    hold off

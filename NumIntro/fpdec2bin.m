@@ -12,12 +12,12 @@ function [binstr,s,a,n]=fpdec2bin( x, nBitMantissa, nBitExp, bitOffset )
    r = x/(2^n)-1;
    i = 1;
    while (r>0 && i<=nBitMantissa)
-      r = 2*r;
-      if r>=1
-         r=r-1;
-         a(i)=1;
-      end
-      i=i+1;
+	  r = 2*r;
+	  if r>=1
+		 r=r-1;
+		 a(i)=1;
+	  end
+	  i=i+1;
    end
    n=dec2bin(n+bitOffset,nBitExp);
    binstr = [num2str(s), '-'];

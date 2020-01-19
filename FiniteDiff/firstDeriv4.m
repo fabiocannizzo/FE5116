@@ -11,30 +11,30 @@
 ## and plot the errors in logarithmc scale.
 
 function firstDeriv4 ( f, fp, fn, x, hMin, hMax )
-    y  = f(x);  ## exact value (note the semicolon at the end)
+	y  = f(x);  ## exact value (note the semicolon at the end)
 
-    ## h vector: equally spaced points in log space
-    hs = exp( log(hMin):(log(hMax)-log(hMin))/500:log(hMax) );
-    lx = derivRatio( f, x, hs, -1,   0   );           ## left estimator
-    rx = derivRatio( f, x, hs,  0,   1   );           ## right estimator
-    cx = derivRatio( f, x, hs, -0.5, 0.5 );           ## central estimator
+	## h vector: equally spaced points in log space
+	hs = exp( log(hMin):(log(hMax)-log(hMin))/500:log(hMax) );
+	lx = derivRatio( f, x, hs, -1,   0   );           ## left estimator
+	rx = derivRatio( f, x, hs,  0,   1   );           ## right estimator
+	cx = derivRatio( f, x, hs, -0.5, 0.5 );           ## central estimator
 
-    rd =  4/3*cx - derivRatio( f, x, hs, -1, 1 ) / 3; ## richardson
-    rd2 =  0.1 * derivRatio( f, x, hs, -1, 1 )      \
-          -0.6 * derivRatio( f, x, hs, -2/3, 2/3 )  \
-          +1.5 * derivRatio( f, x, hs, -1/3, 1/3 );     ## richardson with 6 points
-    yp = fp(x) * ones(size(hs));                   ## exact value
+	rd =  4/3*cx - derivRatio( f, x, hs, -1, 1 ) / 3; ## richardson
+	rd2 =  0.1 * derivRatio( f, x, hs, -1, 1 )      \
+		  -0.6 * derivRatio( f, x, hs, -2/3, 2/3 )  \
+		  +1.5 * derivRatio( f, x, hs, -1/3, 1/3 );     ## richardson with 6 points
+	yp = fp(x) * ones(size(hs));                   ## exact value
 
-    ## plot errors in log space
-    loglog( hs, abs(rx-yp)
-          , hs, abs(cx-yp)
-          , hs, abs(lx-yp)
-          , hs, abs(rd-yp)
-          , hs, abs(rd2-yp)
-          )
-    xlabel('h')
-    ylabel('error')
-    title(['Error for derivative of ', fn, ' in x=', num2str(x) ])
-    legend( 'right', 'central', 'left', 'richardson', 'richardson2', 'location', 'west')
+	## plot errors in log space
+	loglog( hs, abs(rx-yp)
+		  , hs, abs(cx-yp)
+		  , hs, abs(lx-yp)
+		  , hs, abs(rd-yp)
+		  , hs, abs(rd2-yp)
+		  )
+	xlabel('h')
+	ylabel('error')
+	title(['Error for derivative of ', fn, ' in x=', num2str(x) ])
+	legend( 'right', 'central', 'left', 'richardson', 'richardson2', 'location', 'west')
 
 

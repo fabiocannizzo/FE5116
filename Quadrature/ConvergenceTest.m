@@ -3,11 +3,11 @@ function d=ConvergenceTest( f, a, b, I )
    n = ceil( 2.^[2:10] );
 
    for i=1:length(n),
-        er(i)=abs(Rectangle(f,0, 0.75*pi(), n(i))-I);
-        em(i)=abs(MidPoint (f,0, 0.75*pi(), n(i))-I);
-        et(i)=abs(Trapezoid(f,0, 0.75*pi(), n(i))-I);
-        es(i)=abs(Simpson(f,0, 0.75*pi(),   n(i))-I);
-        esr(i)=abs(SimpsonRichardson(f,0, 0.75*pi(),   n(i))-I);
+		er(i)=abs(Rectangle(f,0, 0.75*pi(), n(i))-I);
+		em(i)=abs(MidPoint (f,0, 0.75*pi(), n(i))-I);
+		et(i)=abs(Trapezoid(f,0, 0.75*pi(), n(i))-I);
+		es(i)=abs(Simpson(f,0, 0.75*pi(),   n(i))-I);
+		esr(i)=abs(SimpsonRichardson(f,0, 0.75*pi(),   n(i))-I);
    end
 
    loglog( n, er, n, em, n, et, n, es, n, esr );

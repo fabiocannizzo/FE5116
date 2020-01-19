@@ -25,7 +25,7 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
     z(i, i-1) = - (mu - sig2 * sgrid(i) / h) * k * sgrid(i) / (2 * h); % Ai
     z(i, i) = - k * sig2 * sgrid(i) * sgrid(i) / (h * h) - k * r; % Bi
     z(i, i+1) = (mu + sigma * sigma * sgrid(i) / h) * k * sgrid(i) / (2 * h);  % Ci
-  endfor
+  end
 
   m1 = eye(nS) - (1-w) * z;
 
@@ -57,7 +57,6 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
     b = p * ps; % permute right hand side vector
     z = linsolve(l, b, l_hint);    % first step of LU solution
     ps = linsolve(u, z, u_hint);   % second step of LU solution
-  endfor
+  end
 
-  pv = interp1( sgrid, ps, spot, "linear");
-endfunction
+  pv = interp1( sgrid, ps, spot, 'linear');

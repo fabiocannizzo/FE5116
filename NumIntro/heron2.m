@@ -8,13 +8,12 @@ function [r,h]=heron2(x)
     if mod(p,2)  # is the exponent odd?
        z=z*2;
        p=p-1;
-    endif
+    end
     h = [];          # h is just for display
     r = 1;           # arbitrary initialization
-    for i=1:5        # exactly five iterations 
+    for i=1:5        # exactly five iterations
        r = 0.5 * ( r + z/r );  # heron step
        h=[h; [ i, r] ];        # h is just for display
-    endfor
+    end
     r = pow2( r, p/2 );           # add back exponent
     h(:,2) = pow2( h(:,2), p/2 ); # h is just for display
-endfunction

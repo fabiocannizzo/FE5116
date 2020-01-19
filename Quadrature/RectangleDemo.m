@@ -1,25 +1,24 @@
 function I=RectangleDemo( f, a, b, n )
-   
+
    x=[a:(b-a)/100:b];
-   
-   plot(x, f(x), "b", "linewidth", 2, [0,0], [0,1.5], "w")
+
+   plot(x, f(x), 'b', 'linewidth', 2, [0,0], [0,1.5], 'w')
    hold on
-   
+
    h = (b-a)/n;
-   
+
    xi = [a+[0:n-1]*h];
    yi = f(xi);
-   
+
    for i=1:length(xi)
       xs = xi(i);
       xe = xi(i)+h;
-      plot( xi(i), yi(i), "or", "MarkerSize", 6, "MarkerFaceColor", "r" );
-      plot( [xs, xs, xe, xe], [ 0, yi(i), yi(i), 0 ], "r" );   
-      bar( xi(i)+h/2, yi(i), h/2, "g" );
-   endfor
-   
+      plot( xi(i), yi(i), 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r' );
+      plot( [xs, xs, xe, xe], [ 0, yi(i), yi(i), 0 ], 'r' );
+      bar( xi(i)+h/2, yi(i), h/2, 'g' );
+   end
+
    hold off
-   
+
    I=Rectangle( f, a, b, n )
 
-endfunction

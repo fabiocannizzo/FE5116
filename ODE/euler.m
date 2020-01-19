@@ -18,6 +18,6 @@ function [x,y] = euler( ode, ys, xs, xe, n )
     for j=1:1:n,
         y(j+1,:) = y(j,:) + ode( x(j), y(j,:) )*h;  ## integration step
     end
-endfunction
+
 
 

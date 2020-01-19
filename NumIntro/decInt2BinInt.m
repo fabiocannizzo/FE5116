@@ -13,8 +13,8 @@ function m=decInt2BinInt( x, nbits )
       if mod(x,t) != 0
          x=x-p;
          m(nbits+1-i)=1;
-      endif
+      end
       p=t;
-   endfor
-endfunction
+   end
+
 

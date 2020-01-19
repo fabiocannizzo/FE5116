@@ -13,16 +13,16 @@ function moves = hanoi(n, from, to, via)
     %          2, 0, 0
     %          1, 0, 0
     %          3, 0, 0   % last row: ho
-    %        ]  
+    %        ]
     % first pole contains the discs 3,2,1, i.e. a total of 3 discs
     % all other columns contain 0 discs
     data = zeros(n+1, 3);
     data(1:n, from) = [n:-1:1];
     data(n+1, from) = n;
-    
+
     % start recursion
     moves = move(n, from, to, via, data, []);
-endfunction
+
 
 % recusice function which performs and logs all necessary moves
 function [moves, data] = move(n, from, to, via, data, moves)
@@ -36,11 +36,11 @@ function [moves, data] = move(n, from, to, via, data, moves)
        ++nDiscsInColTo;
        data(m, to) = nDiscsInColTo;
        data(nDiscsInColTo, to) = discToMove;
-       moves = [ moves; 
+       moves = [ moves;
                 discToMove, from, to];
    else
        [moves, data] = move(n - 1, from, via, to, data, moves);
        [moves, data] = move(1, from, to, via, data, moves);
        [moves, data] = move(n - 1, via, to, from, data, moves);
-   endif
-endfunction
+   end
+

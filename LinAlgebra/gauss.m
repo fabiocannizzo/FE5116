@@ -3,11 +3,11 @@
 function X=gauss(A,B,partial)
     if (nargin < 3)
        partial = 1;
-    endif
+    end
 
     % check matrix dimensions
-    assert(rows(A) == rows(B), "A and B must have the same number of rows");
-    assert(rows(A) == columns(A), "A must be square");
+    assert(rows(A) == rows(B), 'A and B must have the same number of rows');
+    assert(rows(A) == columns(A), 'A must be square');
 
     % for processing convenience, append B to A
     AB = [A,B];
@@ -15,8 +15,8 @@ function X=gauss(A,B,partial)
        X = gauss_partial(AB);
     else
        X = gauss_total(AB);
-    endif
-endfunction
+    end
+
 
 function X=gauss_partial(AB)
     n = rows(AB);
@@ -32,17 +32,17 @@ function X=gauss_partial(AB)
             rm += rp - 1;
             % move row rm to pivot position by swapping rows r and rm
             AB([rp,rm],colidx) = AB([rm,rp],colidx);
-        endif
+        end
         % reduce rows
         for ri = rp+1:n
             pivot = AB(ri,rp) / AB(rp,rp);
             AB(ri,colidx) -= AB(rp,colidx) * pivot;
-        endfor
-    endfor
+        end
+    end
     X = upper_triangular_solve(AB(:,1:n), AB(:,n+1:m));
-endfunction
+
 
 function X=gauss_total(A,B)
-    assert(0, "not implemented")
-endfunction
+    assert(0, 'not implemented')
+
 

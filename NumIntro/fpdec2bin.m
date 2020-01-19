@@ -6,7 +6,7 @@
 ##
 
 function [binstr,s,a,n]=fpdec2bin( x, nBitMantissa, nBitExp, bitOffset )
-   if x<0, s=1; x=-x; else, s=0; endif
+   if x<0, s=1; x=-x; else, s=0; end
    a=zeros(1,nBitMantissa);
    n=floor(log2(x));
    r = x/(2^n)-1;
@@ -16,12 +16,12 @@ function [binstr,s,a,n]=fpdec2bin( x, nBitMantissa, nBitExp, bitOffset )
       if r>=1
          r=r-1;
          a(i)=1;
-      endif
+      end
       i=i+1;
-   endwhile
+   end
    n=dec2bin(n+bitOffset,nBitExp);
-   binstr = [num2str(s), "-"];
-   for i=1:nBitExp binstr=strcat(binstr,num2str(n(i))); endfor
-   binstr = [binstr, "-"];
-   for i=1:nBitMantissa binstr=strcat(binstr,num2str(a(i))); endfor
-endfunction
+   binstr = [num2str(s), '-'];
+   for i=1:nBitExp binstr=strcat(binstr,num2str(n(i))); end
+   binstr = [binstr, '-'];
+   for i=1:nBitMantissa binstr=strcat(binstr,num2str(a(i))); end
+

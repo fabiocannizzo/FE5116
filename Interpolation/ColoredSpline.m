@@ -62,7 +62,7 @@ for n=1:N-1
     d(n)=y(n);
 end
 
-# Calculation of points for each of 11(N-1) cubic curves.    
+# Calculation of points for each of 11(N-1) cubic curves.
 %M is the number of points in one curve
 X=zeros(N-1,M);
 Y=zeros(N-1,M);
@@ -87,4 +87,3 @@ set(gca,'Color',[.3,0.5,.7],'FontSize',12); % graph's background color
 box on;
 hold off;
 
-endfunction

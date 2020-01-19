@@ -7,4 +7,3 @@ function y=oupdf(x,t,model)
    m=th+(x0-th)*r;
    v=s^2/(2*k)*(1-r*r);
    y=normpdf(x,m,sqrt(v));
-endfunction

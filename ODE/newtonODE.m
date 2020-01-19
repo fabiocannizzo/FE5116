@@ -12,5 +12,5 @@
 
 function res = newtonODE( t, y, g )
     res = [ y(2), g ];
-endfunction
+
 

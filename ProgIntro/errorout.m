@@ -1,5 +1,5 @@
-## errorout( x )
-## Demo error handling
+% errorout( x )
+% Demo error handling
 function errorout( x )
 
 	if ( x > 1 )

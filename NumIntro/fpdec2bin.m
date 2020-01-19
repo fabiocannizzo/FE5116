@@ -1,9 +1,9 @@
-## dec2bin
-##
-## Author: Fabio Cannizzo
-##
-## [s,a,e,d] = fpdec2bin (x, nBitMantissa, nBitExp)
-##
+% dec2bin
+%
+% Author: Fabio Cannizzo
+%
+% [s,a,e,d] = fpdec2bin (x, nBitMantissa, nBitExp)
+%
 
 function [binstr,s,a,n]=fpdec2bin( x, nBitMantissa, nBitExp, bitOffset )
    if x<0, s=1; x=-x; else, s=0; end

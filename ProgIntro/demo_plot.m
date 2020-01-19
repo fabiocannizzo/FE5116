@@ -1,5 +1,5 @@
 
-## plot_demo
+% plot_demo
 function demo_plot
 
 	x = [-pi:2*pi/1000:pi];
@@ -18,7 +18,7 @@ function demo_plot
 	ylabel( ax(1), 'sin(x)' )
 	ylabel( ax(2), 'error(x)' )
 	legend( [h1; h2], 'mySin1', 'sin', 'mySin5', 'error mySin1', 'error mySin5')
-	##saveas( 1, 'mySin.png');
+	%saveas( 1, 'mySin.png');
 
 	figure(2)
 	x2 = [1.0e-5 :2*pi/1000 : pi - 1.0e-5 ];

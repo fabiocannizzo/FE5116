@@ -1,5 +1,5 @@
-## @americanBinomTest@ plots the value in the binomial tree of the american put option option in Black-Scholes model against
-## the value of the same put, european style, computed analytically
+% @americanBinomTest@ plots the value in the binomial tree of the american put option option in Black-Scholes model against
+% the value of the same put, european style, computed analytically
 function americanBinomTest( spot, strike, rf, vol, T, N )
 
 	yield = 0.0;
@@ -12,7 +12,7 @@ function americanBinomTest( spot, strike, rf, vol, T, N )
 	analyticBlack = ones(N) * ( exp( -rf * T ) * black( spot * exp( ( rf - yield ) * T ), strike, vol, T, false ) );
 
 	plot( [1:N], [ binom1 - binom2 ] );
-	##plot( [1:N], [ analyticBlack; binom2 ] );
+	%plot( [1:N], [ analyticBlack; binom2 ] );
 
 
 

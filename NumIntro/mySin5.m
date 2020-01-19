@@ -1,7 +1,7 @@
-##     mySin5( x )
-## Approximation of Sin( x ) on [-pi,pi] by taylor expansion using
-## symmetry
-## x (double)
+%     mySin5( x )
+% Approximation of Sin( x ) on [-pi,pi] by taylor expansion using
+% symmetry
+% x (double)
 function sinx = mySin5( z )
 
 	pi = 3.14159265358979;

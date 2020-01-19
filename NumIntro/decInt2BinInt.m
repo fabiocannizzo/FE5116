@@ -1,9 +1,9 @@
-## decInt2BinInt.m
-##
-## Author: Fabio Cannizzo
-##
-## y = dec2bin (x)
-##
+% decInt2BinInt.m
+%
+% Author: Fabio Cannizzo
+%
+% y = dec2bin (x)
+%
 
 function m=decInt2BinInt( x, nbits )
    m=zeros(1,nbits);

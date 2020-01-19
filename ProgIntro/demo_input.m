@@ -1,5 +1,5 @@
-## demo_input( x )
-## Demo terminal input
+% demo_input( x )
+% Demo terminal input
 function d= demo_input( x )
 
 	v = input( 'Input a number : ' );

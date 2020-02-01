@@ -11,7 +11,7 @@ function rand_test_quadroot()
 
         % if we check for equality, it always fail
 		ok = max(z-res) < 1e-7;
-		%ok = max(z-res) == 1;
+		%ok = max(z-res) == 1;  // this would fail!
 
 		if ( ~ok )
 			[a,b,c],

@@ -4,7 +4,7 @@
 %
 
 function r = sumDemo (n)
-	r=[single([1:n])',single(zeros(n,4))],
+	r=[single([1:n])',single(zeros(n,4))];
 	for i=1:n,
 		k=1/r(i,1);
 		for j=1:i,

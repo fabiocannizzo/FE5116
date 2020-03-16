@@ -12,15 +12,16 @@ function [c, x] = regulaFalsi( f, a, b, yAcc )
 	fa = f( a );
 
 	if ( fa * fb >= 0.0 ),
-		error(' f( a ) * f( b ) >= 0.0 ' );
+		error('f( a ) * f( b ) >= 0.0' );
 	end
 
 	% init loop variables
 	c = a;
 	iter = 1;
 	x = [];
+	exit = false;
 
-	do
+	while(~exit)
 		cOld = c;     % save previous value of c. Guard for infinite loop
 		c  = a - fa * ( b  - a ) / ( fb - fa );  % new point
 		fc = f( c );
@@ -35,5 +36,6 @@ function [c, x] = regulaFalsi( f, a, b, yAcc )
 
 		x(iter,:)=[iter, c]; iter=iter+1;  % unnecessary, just for display
 
-	until ( abs(fc) < yAcc || cOld == c ) % Exit criteria is on yAcc.
+		exit = ( abs(fc) < yAcc || cOld == c ); % Exit criteria is on yAcc.
+	end
 

@@ -2,23 +2,21 @@
 % @d@, @m@, @u@ are returns over a timesptep, on down-middle-up nodes, @pm@ amd @pu@ are probabilities of up and middle nodes
 % @N@ is the number of steps, @rf@ the risk-free rate, @T@ the option maturity
 % @spot@ the current spot level and @strike@ is the strike
-function val = americanPutTrinomialM( u, m, d, pm, pu, N, rf, T, spot, strike )
+function val = americanTrinomialVec( u, m, d, pm, pu, N, rf, T, spot, payoff )
 	ratioMD = m / d;
-	ratiouM = u / m;
 	df = exp( -rf * T / N );
 	pd = 1.0 - pm - pu;
 	nNodes = 1 + 2 * N;
 
 	lastLowest = spot * d ^ N;
-	prices = lastLowest * ratioMD .^ ([ 0 : nNodes - 1 ]');
-	strikes( 1:nNodes, 1 ) = strike;
+	prices = lastLowest * ratioMD .^ ((0 : nNodes - 1)');
 
-	v = putPayoff( prices, strikes );
+	v = payoff( prices );
 
 	for tS = N:-1:1
 		l = length( prices ) - 2;
 		prices = prices( 1:l ) ./ d;
-		v = max( putPayoff( prices, strikes( 1:l ) ), df * ( pu * v( 3:l+2 ) + pm * v( 2:l+1 ) +  pd * v( 1:l ) ) );
+		v = max( payoff( prices ), df * ( pu * v( 3:l+2 ) + pm * v( 2:l+1 ) +  pd * v( 1:l ) ) );
 	end
 	val = v( 1 );
 

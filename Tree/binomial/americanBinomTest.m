@@ -3,16 +3,20 @@
 function americanBinomTest( spot, strike, rf, vol, T, N )
 
 	yield = 0.0;
+    binom1 = zeros(N,1);  % preallocate for speed
+    binom2 = zeros(N,1);  % preallocate for speed
+    payoff = @(s)putPayoff(s,strike);
 	for i= 1:N
 		[ d, u, p ] = parametersBinomGBMEqProb( rf, 0.0, vol, T, i );
-		binom1(i) = americanPutBinomialM( d, u, p, T, i, rf, spot, strike );
+		binom1(i) = americanBinomialVec( d, u, p, T, i, rf, spot, payoff );
 		[ d, u, p ] = parametersBinomGBMCRR( rf, 0.0, vol, T, i );
-		binom2(i) = americanPutBinomialM( d, u, p, T, i, rf, spot, strike );
+		binom2(i) = americanBinomialVec( d, u, p, T, i, rf, spot, payoff );
 	end
-	analyticBlack = ones(N) * ( exp( -rf * T ) * black( spot * exp( ( rf - yield ) * T ), strike, vol, T, false ) );
+    fwd = spot * exp( ( rf - yield ) * T );
+    df = exp( -rf * T );
+	blk = df * black( fwd, strike, vol, T, false );
 
-	plot( [1:N], [ binom1 - binom2 ] );
-	%plot( [1:N], [ analyticBlack; binom2 ] );
+	plot( (1:N)', [ binom1-blk, binom2-blk ] );
 
 
 

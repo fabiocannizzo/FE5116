@@ -6,8 +6,8 @@ function X=gauss(A,B,partial)
 	end
 
 	% check matrix dimensions
-	assert(rows(A) == rows(B), 'A and B must have the same number of rows');
-	assert(rows(A) == columns(A), 'A must be square');
+	assert(size(A,1) == size(B,1), 'A and B must have the same number of rows');
+	assert(size(A,1) == size(A,2), 'A must be square');
 
 	% for processing convenience, append B to A
 	AB = [A,B];
@@ -19,14 +19,13 @@ function X=gauss(A,B,partial)
 
 
 function X=gauss_partial(AB)
-	n = rows(AB);
-	m = columns(AB);
+	[n,m] = size(AB);
 
 	% triangularization
 	for rp = 1:n-1  % rp is the index of the pivot row
 		% find index of largest element in absolute value
 		% in the lower part of column m
-		[mx, rm] = max(abs(AB(rp:n, rp)));
+		[~, rm] = max(abs(AB(rp:n, rp)));
 		colidx = uint32(rp:m);
 		if (rm ~= 1)
 			rm = rm + rp - 1;
@@ -43,6 +42,6 @@ function X=gauss_partial(AB)
 
 
 function X=gauss_total(A,B)
-	assert(0, 'not implemented')
+	error('not implemented')
 
 

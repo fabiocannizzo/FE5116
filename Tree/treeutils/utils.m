@@ -1,7 +1,5 @@
 
 function utils
-
-	fprintf( 'Computing... ' );
 	[a, b] = parametersGBM( 0.01, 0.01, 0.1, 1.2, 100 );
 	fprintf( 'parametersGBM : %f, %f\n', a, b );
 	[a, b, c, d] = parametersTrinomGBM( 0.01, 0.01, 0.1, 1.2, 100 );

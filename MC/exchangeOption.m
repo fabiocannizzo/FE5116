@@ -12,7 +12,8 @@ function [price, stderr] = exchangeOption(rf, yx, yy, sx, sy, rho, x0, y0, T, ns
 
    L = chol([1.0 rho; rho 1.0]);  % compute cholesky matrix
 
-   randn('state', 1);  % init random number generator
+   	% seed random number generator with an arbitrary seed
+   rng(1347);
    rnd_uncorrelated = randn(nsim, 2);
    rnd_correlated   = rnd_uncorrelated * L;
    xT = x0 * exp(driftx + diffx * rnd_correlated(:,1));
@@ -21,5 +22,4 @@ function [price, stderr] = exchangeOption(rf, yx, yy, sx, sy, rho, x0, y0, T, ns
 
    price = df * mean(payoff);
    stderr = sqrt(var(payoff) / nsim);
-
 

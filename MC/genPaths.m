@@ -10,13 +10,21 @@ function [paths] = genPaths(mu, vol, S0, T, nT, nsim)
 
 	for t=1:nT
 		paths(t+1, :) = paths(t, :) .* exp( drift + diff * randn(1, nsim) );
-	end
+    end
 
-	plot(paths(:, 1:min(100, nsim)));
+    lastValue = paths(end,:);
+    logn = @(x)lognpdf(x,log(S0)+(mu-0.5*vol^2)*T, vol*sqrt(T));
 
-	display( ['expectation: ', num2str(mean(paths(nT+1,:))) ] );
-	display( ['expectation - theory: ', num2str(S0*exp(mu*T)) ] );
+    figure(2)
+    plot(paths(:, 1:min(100, nsim)));
+    figure(1)
+    H=histogram(lastValue,'Normalization','pdf')
+    hold on
+    plot(H.BinEdges,logn(H.BinEdges), 'LineWidth', 2);
+    hold off
 
-	display( ['log-variance: ', num2str(var(log(paths(nT+1,:)))) ] );
-	display( ['log-variance - theory: ', num2str(vol^2*T) ] );
+	display( ['expectation (empirical)     ', num2str(mean(lastValue)) ] );
+	display( ['expectation (theoretical)   ', num2str(S0*exp(mu*T)) ] );
 
+	display( ['log-variance (empirical):   ', num2str(var(log(lastValue))) ] );
+	display( ['log-variance (theoretical): ', num2str(vol^2*T) ] );

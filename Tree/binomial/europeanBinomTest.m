@@ -7,9 +7,9 @@ function europeanBinomTest( spot, strike, rf, yield, vol, T, N )
 	binom = zeros(N,1);
 
 	% price on tree
+    payoff=@(S) callPayoff( S, strike );
 	for i= 1:N
 		[ d, u, q ] = parametersBinomGBMEqProb( rf, yield, vol, T, i );
-		payoff=@(S) callPayoff( S, strike );
 		binom(i) = europeanBinomialPricer( d, u, q, T, i, rf, spot, payoff );
 	end
 

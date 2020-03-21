@@ -1,0 +1,17 @@
+function res = euroCallMCVec( rf, yield, vol, T, spot, strike, nSim )
+
+	% generate gaussian random numbers
+	% seed random number generator with an arbitrary seed
+    rng(1347);
+    % for efficiency generate all random number upfront
+	rnds = randn( nSim, 1 );
+
+	logStdDev = vol * sqrt( T );
+	factor = spot * exp( ( (rf-yield) - 0.5 * vol * vol ) * T );
+	k = strike / factor;
+
+    % vectorial operations
+    s = exp( logStdDev * rnds);
+	payoff = max( s - k, 0.0 );
+
+	res = exp( -rf * T ) * factor * mean(payoff);

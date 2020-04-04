@@ -21,7 +21,7 @@ function [res, stdErr] = euroCallMCVecAnti( rf, yield, vol, T, spot, strike, nSi
     s = exp( logStdDev * rnds);
     payoff = max( s - k, 0.0 );
     pv = exp( -rf * T ) * factor * payoff;
-    
+
     % aggregate results
     res = mean(pv);
     % note the different formula standard deviation, because we must keep

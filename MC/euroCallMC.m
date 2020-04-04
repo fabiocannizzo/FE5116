@@ -1,9 +1,9 @@
 function res = euroCallMC( rf, yield, vol, T, spot, strike, nSim )
 
-	% generate gaussian random numbers
-	% seed random number generator with an arbitrary seed
-    % use Mersenne Twister
-    rng(1347,'twister');
+	% choose to use Mersenne Twister
+    % and seed random number generator to 1347 (arbitrary choice) 
+    rng(1347,'twister');  % replace the old syntax randn('state',1347)
+    % generate gaussian random numbers
     % for efficiency generate all random number upfront
 	rnds = randn( nSim, 1 );
 

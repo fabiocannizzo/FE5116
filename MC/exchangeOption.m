@@ -12,8 +12,9 @@ function [price, stderr] = exchangeOption(rf, yx, yy, sx, sy, rho, x0, y0, T, ns
 
    L = chol([1.0 rho; rho 1.0]);  % compute cholesky matrix
 
-   	% seed random number generator with an arbitrary seed
-   rng(1347);
+   % seed random number generator with an arbitrary seed
+   % use Mersenne Twister
+   rng(1347,'twister');
    rnd_uncorrelated = randn(nsim, 2);
    rnd_correlated   = rnd_uncorrelated * L;
    xT = x0 * exp(driftx + diffx * rnd_correlated(:,1));

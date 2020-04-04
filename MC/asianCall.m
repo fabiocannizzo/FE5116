@@ -6,7 +6,8 @@ function res = asianCall( rf, yield, vol, T, spot, strike, nSteps, nSim )
 	logStdDev = vol * sqrt( dt );
 
     % seed random number generator with an arbitrary seed
-    rng(1347);
+    % use Mersenne Twister
+    rng(1347,'twister');
 	rnds = randn( nSim, nSteps ); % generate Gaussian numbers
 
 	priceSum= 0.0;

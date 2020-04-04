@@ -1,7 +1,7 @@
 function [res, stderr] = euroCallMC( rf, yield, vol, T, spot, strike, nSim )
 
 	% choose to use Mersenne Twister
-    % and seed random number generator to 1347 (arbitrary choice) 
+    % and seed random number generator to 1347 (arbitrary choice)
     rng(1347,'twister');  % replace the old syntax randn('state',1347)
     % generate gaussian random numbers
     % for efficiency generate all random number upfront
@@ -24,6 +24,6 @@ function [res, stderr] = euroCallMC( rf, yield, vol, T, spot, strike, nSim )
     avg = price / nSim;        % E[payoff]
     avgsqr = pricesqr / nSim;  % E[payoff^2]
 	res = df * factor * avg;
-    
+
     variance = avgsqr - avg*avg  % E[payoff^2] - E[payoff]^2
     stderr = df * factor * sqrt(variance / nSim);

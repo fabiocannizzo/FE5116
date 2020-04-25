@@ -3,10 +3,10 @@ function r = preorder(m)
 
 
 function r = inner_preorder(m, row, v)
-	r = [v, m(row,1)];
+	r = [v, row];
 
-	left = m(row,2);
-	right = m(row,3);
+	left = m(row,1);
+	right = m(row,2);
 
 	if (left ~= 0)
 		r = inner_preorder(m, left, r);

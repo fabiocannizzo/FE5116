@@ -1,15 +1,16 @@
 function preorder_demo()
-   % every row contains: value left right
+  % nodes appears in order in the matrix from 1 to 7 
+  % every row contains left and right for a node
    % 0 means no child
-   % tree root in the first row
+   % tree root in the first row (node 1)
    tree = [
-		1 2 3
-		2 4 0
-		3 5 6
-		4 0 0
-		5 0 0
-		6 0 7
-		7 0 0
+		2 3
+		4 0
+		5 6
+		0 0
+		0 0
+		0 7
+		0 0
 	  ];
 
 	% visit in preorder

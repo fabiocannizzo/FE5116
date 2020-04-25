@@ -2,7 +2,7 @@ function y=factorial(n)
    assert(n>=0, ['n must be positive, but you entered: ', num2str(n)] );
    assert(n == uint64(n), 'n must be integer' )
    y = innerfactorial(n);
-
+end
 
 
 function y=innerfactorial(n)
@@ -11,3 +11,4 @@ function y=innerfactorial(n)
    else
 	  y=n*innerfactorial(n-1);
    end
+end

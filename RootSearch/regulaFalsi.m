@@ -2,40 +2,36 @@
 % 	regulaFalsi( f, a, b, yAcc )
 %
 % rootsearching by regulaFalsi method
-%
-% f is a real numeric function s.t. f( a ) * f( b ) < 0.0
-% xAcc convergence threshold
-% nIter max number of iterations
-function [c, x] = regulaFalsi( f, a, b, yAcc )
+% Input:
+%     f is a real numeric function s.t. f( a ) * f( b ) < 0.0
+%     xAcc convergence threshold
+%     nIter max number of iterations
+% Output
+%    c: solution
+%    info: information about the algorithm    
+function [c, info] = regulaFalsi( f, a, b, yAcc )
 
-	fb = f( b );
-	fa = f( a );
+    fb = f( b ); fa = f( a );
 
-	if ( fa * fb >= 0.0 ),
-		error('f( a ) * f( b ) >= 0.0' );
-	end
+    assert( fa * fb < 0.0, 'f( a ) * f( b ) >= 0.0' );
 
-	% init loop variables
-	c = a;
-	iter = 1;
-	x = [];
-	exit = false;
+    % init loop variables
+    c = a; iter = 1; exit = false;
+    info = []; % unnecessary, just for display
 
-	while(~exit)
-		cOld = c;     % save previous value of c. Guard for infinite loop
-		c  = a - fa * ( b  - a ) / ( fb - fa );  % new point
-		fc = f( c );
+    while(~exit)
+        cOld = c;     % save previous value of c. Guard for infinite loop
+        c  = a - fa * ( b  - a ) / ( fb - fa );  % new point
+        fc = f( c );
 
-		if ( fc * fb < 0.0 )  % update interval
-		   a  = c;
-		   fa = fc;
-		else
-		   b  = c;
-		   fb = fc;
+        if ( fc * fb < 0.0 )  % update interval
+            a  = c; fa = fc;
+        else
+            b  = c; fb = fc;
         end
 
-		x(iter,:)=[iter, c]; iter=iter+1;  % unnecessary, just for display
+        info(iter,:)=[iter, c]; iter=iter+1;  % unnecessary, just for display
 
-		exit = ( abs(fc) < yAcc || cOld == c ); % Exit criteria is on yAcc.
-	end
+        exit = ( abs(fc) < yAcc || cOld == c ); % Exit criteria is on yAcc.
+    end
 

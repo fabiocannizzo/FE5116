@@ -1,6 +1,7 @@
-function I = Simpson( f, a, b, n )
+% m: number of composite intervals
+function I = Simpson( f, a, b, m )
 
-   assert(mod(n,2)==0);
+   n = 2 * m;
 
    h = (b-a)/n;
 

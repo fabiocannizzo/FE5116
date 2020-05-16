@@ -1,6 +1,6 @@
-function I = SimpsonRichardson( f, a, b, n )
+function I = SimpsonRichardson( f, a, b, m )
 
-   assert(mod(n,2)==0);
+   n = 2 * m;
    assert(n>=4);
 
    h = (b-a)/n;

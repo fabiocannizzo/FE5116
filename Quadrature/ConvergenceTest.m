@@ -1,19 +1,23 @@
+% l: correct value
 function d=ConvergenceTest( f, a, b, I )
 
-   n = ceil( 2.^[2:10] );
+   m = ceil( 2.^[2:10] );
 
-   for i=1:length(n),
-		er(i)=abs(Rectangle(f,0, 0.75*pi(), n(i))-I);
-		em(i)=abs(MidPoint (f,0, 0.75*pi(), n(i))-I);
-		et(i)=abs(Trapezoid(f,0, 0.75*pi(), n(i))-I);
-		es(i)=abs(Simpson(f,0, 0.75*pi(),   n(i))-I);
-		esr(i)=abs(SimpsonRichardson(f,0, 0.75*pi(),   n(i))-I);
+   for i=1:length(m),
+		er(i)=abs(Rectangle(f,0, 0.75*pi(), m(i))-I);
+		em(i)=abs(MidPoint (f,0, 0.75*pi(), m(i))-I);
+		et(i)=abs(Trapezoid(f,0, 0.75*pi(), m(i) )-I);
+		es(i)=abs(Simpson(f,0, 0.75*pi(),   m(i))-I);
+		esr(i)=abs(SimpsonRichardson(f,0, 0.75*pi(),   m(i))-I);
    end
 
-   loglog( n, er, n, em, n, et, n, es, n, esr );
+   clf,
+   loglog( m, er, m, em);
+   hold on,
+   loglog( m+1, et)
+   loglog(2*m+1, es, 2*m+1, esr );
    legend( 'rectangle', 'midpoint', 'trapezoid', 'simpson', 'simpson-richardson' );
    lx=xlabel( 'n' ); set(lx, 'fontsize', 26);
    ly=ylabel( 'error' ); set(ly, 'fontsize', 26);
-
-   d =[ n', er', em', et', es', esr' ];
+   hold off
 

@@ -1,8 +1,9 @@
-function I = Rectangle( f, a, b, n )
+% m: number of composite intervals
+function I = Rectangle( f, a, b, m )
 
-   h = (b-a)/n;
+   h = (b-a)/m;
 
-   yi = f( a+[0:n-1]*h );
+   yi = f( a+[0:m-1]*h );
 
    I=h*sum(yi);
 

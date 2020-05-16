@@ -1,11 +1,13 @@
-function I=SimpsonDemo( f, a, b, n )
+% m: number of compoiste intervals
+function I=SimpsonDemo( f, a, b, m )
 
-   assert(mod(n,2)==0);
+   n=2*m;
 
    x=[a:(b-a)/100:b];
 
-   plot(x, f(x), 'b', 'linewidth', 2, [0,0], [0,1.5], 'w')
+   clf
    hold on
+   xlim([-0.1, 2.5]);
 
    h = (b-a)/n;
 
@@ -23,7 +25,9 @@ function I=SimpsonDemo( f, a, b, n )
 	  area( xxx, yyy, 'facecolor', 'g', 'edgecolor', 'r' );
    end
 
+    plot(x, f(x), 'b', 'LineWidth', 2)
+
    hold off
 
-   I=Simpson( f, a, b, n )
+   I=Simpson( f, a, b, m )
 

@@ -1,13 +1,15 @@
-function I=TrapezoidDemo( f, a, b, n )
+% m: number of composite intervals
+function I=TrapezoidDemo( f, a, b, m )
 
    x=[a:(b-a)/100:b];
 
-   plot(x, f(x), 'b', 'linewidth', 2, [0,0], [0,1.5], 'w')
+   clf
    hold on
+   xlim([-0.1, 2.5]);
 
-   h = (b-a)/n;
+   h = (b-a)/m;
 
-   xi = [a+[0:n]*h];
+   xi = [a+[0:m]*h];
    yi = f(xi);
 
    plot( xi, yi, 'or', 'MarkerSize', 6, 'MarkerFaceColor', 'r', 'linestyle', 'none' );
@@ -16,7 +18,9 @@ function I=TrapezoidDemo( f, a, b, n )
 	  area( xi(i:i+1), yi(i:i+1), 'facecolor', 'g', 'edgecolor', 'r' );
    end
 
+   plot(x, f(x), 'b', 'LineWidth', 2)
+
    hold off
 
-   I=Trapezoid( f, a, b, n )
+   I=Trapezoid( f, a, b, m )
 

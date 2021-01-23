@@ -16,4 +16,4 @@ function c=matprod(a,b)
 			end
 		end
 	end
-
+end

@@ -1,5 +1,5 @@
 % errorout( x )
-% Demo error handling
+% generate errors
 function errorout( x )
 
 	if ( x > 1 )
@@ -7,4 +7,6 @@ function errorout( x )
 	end
 
 	assert( x > -1.0, 'Expected argument to be greater than -1' );
+
+end
 

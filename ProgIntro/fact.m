@@ -1,14 +1,14 @@
-function y=factorial(n)
+function y=fact(n)
    assert(n>=0, ['n must be positive, but you entered: ', num2str(n)] );
    assert(n == uint64(n), 'n must be integer' )
-   y = innerfactorial(n);
+   y = fact2(n);
 end
 
 
-function y=innerfactorial(n)
-   if (n==0)
-	  y=1;
+function y=fact2(n)
+   if (n == 0)
+	  y = 1;
    else
-	  y=n*innerfactorial(n-1);
+	  y = n * fact2(n - 1);
    end
 end

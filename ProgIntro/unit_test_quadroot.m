@@ -7,4 +7,5 @@ function unit_test_quadroot()
 		error('test failed')
 	else
 		display('test pass')
-	end
+    end
+end

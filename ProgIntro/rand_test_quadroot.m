@@ -1,7 +1,7 @@
 function rand_test_quadroot()
 
 	for i=1:100
-		z = sort(10 * (rand(1,2) - 0.5));
+		z = sort(10 * (rand(1,2) - 0.5)); % testing roots in [-10, 10]
 		a = 4*rand(1,1);
 		c = a*z(1)*z(2);
 		b = -a*(z(1)+z(2));
@@ -21,3 +21,4 @@ function rand_test_quadroot()
 	end
 
 	disp('test pass')
+end

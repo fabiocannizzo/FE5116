@@ -1,23 +1,23 @@
 % BS pde pricer with S the state variable
-function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
+% price of a European option with generic 'payoff' function
+% use Diricheliet boundary condition
+function pv = euroPDEDouglas(spot, T, r, y, sigma, payoff, nT, nS, w)
 
   % compute constants
   mu = r - y;
   sig2 = sigma * sigma;
-  drift = (mu - 0.5 * sig2) * expiry;
+  logdrift = (mu - 0.5 * sig2) * T;
 
   % set the range of S to be 5 standard deviation of S at expiry
-  range = 5 * sigma * sqrt(expiry);
-  maxS = spot * exp(drift + range);
-  minS = spot * exp(drift - range);
+  range = 5 * sigma * sqrt(T);
+  logfwd = log(spot)+logdrift
+  maxS = exp(logfwd + range);
+  minS = exp(logfwd - range);
 
   % equally spaced T and S dimensions
-  k = expiry / (nT - 1);
+  k = T / (nT - 1);
   h = (maxS-minS) / (nS-1);
   sgrid = minS + h * [0:nS-1]';
-
-  % initial value
-  ps = payoff(sgrid);
 
   % set up the matrix z
   z = zeros(nS, nS);
@@ -42,13 +42,19 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
 
   m2 = eye(nS) + w*z;
 
+   % initial value problem
+  ps = payoff(sgrid);
+  
   for i = [1:nT-1]
   % explicit scheme step
 	ps = m2 * ps;
 
+    % forward discount factor
+    fdf = exp(-r * (T - k * i) );
+    
 	% augment ps vector with Diricheliet boundary condition
-	ps(1) = payoff(minS);
-	ps(nS) = payoff(maxS);
+	ps(1) = payoff(minS) * fdf;
+	ps(nS) = payoff(maxS) * fdf;
 
 	% solve system using l, u and p matrices
 	% we use linsolve so that we can hint to the solver that the
@@ -60,3 +66,4 @@ function pv = euroPDEDouglas(spot, expiry, r, y, sigma, payoff, nT, nS, w)
   end
 
   pv = interp1( sgrid, ps, spot, 'linear');
+end

@@ -1,4 +1,4 @@
-% BS pde pricer with S the state variable
+% BS pde pricer with X=logS as the state variable
 function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, payoff, nT, nS, w)
 
   % compute constants
@@ -20,9 +20,8 @@ function [pv, sgrid, vgrid] = douglasLogSLinearCond(spot, expiry, r, y, sigma, p
 
   sgrid = s(xgrid);
 
-  % initial value
+  % initial value problem
   exerciseValue = payoff(sgrid);
-
 
   % set up the matrix z
   z = zeros(nS, nS);

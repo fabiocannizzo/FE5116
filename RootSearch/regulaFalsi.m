@@ -34,4 +34,4 @@ function [c, info] = regulaFalsi( f, a, b, yAcc )
 
         exit = ( abs(fc) < yAcc || cOld == c ); % Exit criteria is on yAcc.
     end
-
+end

@@ -26,6 +26,7 @@ function [c,info] = bisection( f, a, b, eps )
             a = c; fa = fc;
         end
     end
+end
 
 
 

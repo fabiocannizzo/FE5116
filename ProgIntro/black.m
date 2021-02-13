@@ -11,5 +11,5 @@ function price = black (F, K, T, r, vol)
    d2 = d1 - stdev;
    nd1 = normcdf(d1);  % the function normcdf is available in Matlab
    nd2 = normcdf(d2);
-   price = B * ( F * nd1 - K * nd2 );
+   price = B * ( F .* nd1 - K .* nd2 );
 end

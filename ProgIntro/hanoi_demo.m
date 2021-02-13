@@ -4,6 +4,7 @@ function hanoi_demo(n, from, to, via)
 
 	% format and display results
 	[nMoves, ~] = size(moves);
+    %nMoves = size(moves, 1);
 
 	fprintf('%10s%10s%10s%10s\n', 'Move No.', 'Disc No.', 'From', 'To');
     for i=1:nMoves

@@ -1,7 +1,7 @@
 % Black Scholes pde pricer using ln(S) as the state variable
 % Compute the price of a European option with generic 'payoff' function
 % Use linbear boundary condition
-% w = 1: explicit, 0: implicit, 0.5: CrancK Nicholson
+% w = 1: explicit, 0: implicit, 0.5: Crank Nicholson
 function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, expiry, r, y, vol, payoff, nT, nS, w)
 
   % compute constants

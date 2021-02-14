@@ -27,3 +27,4 @@ function [res, stderr] = euroCallMC( rf, yield, vol, T, spot, strike, nSim )
 
     variance = avgsqr - avg*avg  % E[payoff^2] - E[payoff]^2
     stderr = df * factor * sqrt(variance / nSim);
+end

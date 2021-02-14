@@ -5,7 +5,7 @@ function [pv,sgrid, pvs] = euroExplicitLinCondS(spot, T, r, y, sigma, payoff, nT
   % grid geometry
   minS = spot * exp((r-y)*T + norminv(10e-7)     * sigma*sqrt(T));
   maxS = spot * exp((r-y)*T + norminv(1-10e-7) * sigma*sqrt(T));
-  k = T / (nT - 1); % time step: equally spaced grid in T
+  k = T / nT ; % time step: equally spaced grid in T
   [Z, sgrid] = coeffMatrixS(minS, maxS, nS, r, y, sigma, k);
 
   % initial value problem
@@ -16,7 +16,7 @@ function [pv,sgrid, pvs] = euroExplicitLinCondS(spot, T, r, y, sigma, payoff, nT
   % modify first and last row to set the linear condition
   A(1,1:3)=[0 2 -1]; A(end,end-2:end)=[-1 2 0];
     
-  for i = 1:nT-1
+  for i = 1:nT
     % explicit scheme step
 	pvs = A * pvs;
   end

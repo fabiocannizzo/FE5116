@@ -5,7 +5,7 @@ function [pv,sgrid, pvs] = euroExplicitDirichelietS(spot, T, r, y, sigma, payoff
   % grid geometry
   minS = spot * exp((r-y)*T + norminv(10e-7)     * sigma*sqrt(T));
   maxS = spot * exp((r-y)*T + norminv(1-10e-7) * sigma*sqrt(T));
-  k = T / (nT - 1); % time step: equally spaced grid in T
+  k = T / nT; % time step: equally spaced grid in T
   [Z, sgrid] = coeffMatrixS(minS, maxS, nS, r, y, sigma, k);
 
   % initial value problem
@@ -15,7 +15,7 @@ function [pv,sgrid, pvs] = euroExplicitDirichelietS(spot, T, r, y, sigma, payoff
   A = eye(nS) - Z;
   R = zeros(nS,1);  % used for boundary conditions
     
-  for i = 1:nT-1
+  for i = 1:nT
     % set Diricheliet boundary condition vector
     dt = k * i;  % time to maturity
     fdf = exp(-r * dt); % forward discount factor

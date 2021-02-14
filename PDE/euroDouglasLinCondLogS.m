@@ -2,20 +2,20 @@
 % Compute the price of a European option with generic 'payoff' function
 % Use linbear boundary condition
 % w = 1: explicit, 0: implicit, 0.5: Crank Nicholson
-function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, expiry, r, y, vol, payoff, nT, nS, w)
+function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, T, r, y, vol, payoff, nT, nS, w)
 
   % compute constants
   mu = r - y;
   sig2 = vol * vol;
-  drift = (mu - 0.5 * sig2) * expiry;
+  drift = (mu - 0.5 * sig2) * T;
 
   % set the range of S to be 5 standard deviation of X at expiry
-  range = 5 * vol * sqrt(expiry);
+  range = 5 * vol * sqrt(T);
   maxX = log(spot) + drift + range;
   minS = log(spot) + drift - range;
 
   % equally spaced T and X dimensions
-  k = expiry / (nT - 1);
+  k = T / nT;
 
   [Z, xgrid, h] = coeffMatrixLogS(minS, maxX, nS, r, y, vol, k);
 

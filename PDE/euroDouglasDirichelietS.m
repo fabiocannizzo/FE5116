@@ -6,7 +6,7 @@ function [pv, sgrid, pvs] = euroDouglasDirichelietS(spot, T, r, y, sigma, payoff
   % grid geometry
   minS = spot * exp((r-y)*T + norminv(10e-7)     * sigma*sqrt(T));
   maxS = spot * exp((r-y)*T + norminv(1-10e-7) * sigma*sqrt(T));
-  k = T / (nT - 1); % time step: equally spaced grid in T
+  k = T /  nT; % time step: equally spaced grid in T
   [Z, sgrid] = coeffMatrixS(minS, maxS, nS, r, y, sigma, k);
 
   % matrix associated with the implicit solution
@@ -25,7 +25,7 @@ function [pv, sgrid, pvs] = euroDouglasDirichelietS(spot, T, r, y, sigma, payoff
   u_hint.UT = true; % u is upper triangular
   R = zeros(nS,1); % vector used for Diricheliet conditions
   
-  for i = 1:nT-1
+  for i = 1:nT
 
     % set Diricheliet
     dt = k * i;  % time to maturity

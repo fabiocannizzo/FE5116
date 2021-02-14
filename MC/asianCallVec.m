@@ -21,3 +21,4 @@ function res = asianCallVec( rf, yield, vol, T, spot, strike, nSteps, nSim )
 	payoff = max( avg - strike, 0.0 );
 
 	res = exp( -rf * T ) * mean(payoff);
+end

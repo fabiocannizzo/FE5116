@@ -43,22 +43,8 @@ function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, T, r, y, vol, payoff, n
   % hints about matrixt structure used by linsolve
   l_hint.LT = true; % l is solwer triangular
   u_hint.UT = true; % u is upper triangular
-  R = zeros(nS,1);
 
-  if (nargout == 3)
-	  vgrid = zeros(nS, nT);
-	  vgrid(:,nT) = pvs;
-  end
-
-  for i = 1:nT-1
-    % set Diricheliet
-    dt = k * i;  % time to maturity
-    fdf = exp(-r * dt); % discount factor
-    fwdfact = exp((r-y)*dt);
-	% set Diricheliet boundary condition
-	R(1) = payoff(sgrid(1) * fwdfact) * fdf - pvs(1);
-	R(nS) = payoff(sgrid(nS) * fwdfact) * fdf - pvs(nS);
-    
+  for i = 1:nT
    % explicit scheme step
 	pvs = ME * pvs;
     
@@ -69,10 +55,6 @@ function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, T, r, y, vol, payoff, n
 	z = linsolve(L, b, l_hint);    % first step of LU solution
     pvs = linsolve(U, z, u_hint);   % second step of LU solution
     
-	if (nargout == 3)
-		vgrid(:, nT - i) = pvs;
-	end
-
   end
 
   pv = interp1( sgrid, pvs, spot, 'linear');

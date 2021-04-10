@@ -12,12 +12,12 @@ function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, T, r, y, vol, payoff, n
   % set the range of S to be 5 standard deviation of X at expiry
   range = 5 * vol * sqrt(T);
   maxX = log(spot) + drift + range;
-  minS = log(spot) + drift - range;
+  minX = log(spot) + drift - range;
 
   % equally spaced T and X dimensions
   k = T / nT;
 
-  [Z, xgrid, h] = coeffMatrixLogS(minS, maxX, nS, r, y, vol, k);
+  [Z, xgrid, h] = coeffMatrixLogS(minX, maxX, nS, r, y, vol, k);
 
   % function which transforms from X to S
   x2s = @(x)(exp(x));

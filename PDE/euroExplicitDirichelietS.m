@@ -3,8 +3,8 @@
 % Use Diricheliet boundary condition
 function [pv,sgrid, pvs] = euroExplicitDirichelietS(spot, T, r, y, sigma, payoff, nT, nS)
   % grid geometry
-  minS = spot * exp((r-y)*T + norminv(10e-7)     * sigma*sqrt(T));
-  maxS = spot * exp((r-y)*T + norminv(1-10e-7) * sigma*sqrt(T));
+  minS = spot * min(0.99, exp((r-y)*T + norminv(10e-7)   * sigma*sqrt(T)));
+  maxS = spot * max(1.01, exp((r-y)*T + norminv(1-10e-7) * sigma*sqrt(T)));
   k = T / nT; % time step: equally spaced grid in T
   [Z, sgrid] = coeffMatrixS(minS, maxS, nS, r, y, sigma, k);
 

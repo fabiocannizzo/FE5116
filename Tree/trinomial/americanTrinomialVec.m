@@ -19,4 +19,4 @@ function val = americanTrinomialVec( u, m, d, pm, pu, N, rf, T, spot, payoff )
 		v = max( payoff( prices ), df * ( pu * v( 3:l+2 ) + pm * v( 2:l+1 ) +  pd * v( 1:l ) ) );
 	end
 	val = v( 1 );
-
+end

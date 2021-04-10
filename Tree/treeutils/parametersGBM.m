@@ -1,9 +1,5 @@
-
 function [ localMean, localVar ] = parametersGBM( rf, yield, vol, T, N )
-
-	ret = exp( ( rf - yield ) * T );
-	var = exp( vol * vol * T );
-	localMean = ret ^ ( 1 / N );
-	localVar = ( ret * ret * var ) ^ ( 1 / N );
-
-
+	dt = T ./ N;
+    localMean = exp( ( rf - yield ) .* dt );
+	localVar = localMean .^ 2 .* exp( vol.*vol.* dt );
+end

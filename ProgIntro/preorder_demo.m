@@ -16,3 +16,4 @@ function preorder_demo()
 	% visit in preorder
 	preorder(tree)
 
+end

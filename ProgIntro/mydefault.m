@@ -1,8 +1,9 @@
 function z=mydefault(x,y)
-	if (nargin<1)
-		error('at least one argument is necessary');
-	elseif (nargin==1)
-		   z = x+2;
-	else
-		   z = x+y;
-	end
+	assert(nargin > 0, 'at least one argument is necessary');
+    if (nargin==1)
+        % assign a default value to y
+        y = 2;
+    end
+
+    z = x+y;
+

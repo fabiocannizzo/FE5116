@@ -18,8 +18,8 @@ function [c,info] = bisection( f, a, b, eps )
         c  = (a+b)/2;
         fc = f(c);
         info(i,:)=[i, c, a, b, b-a]; i=i+1; % just for display
-        if (fc*fa<0),
-            b = c; fb = fc;
+        if (fc*fa<0)
+            b = c;
         elseif fc == 0
             return
         else

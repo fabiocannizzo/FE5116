@@ -26,5 +26,5 @@ function [x,h] = newtonRaphson( f, fp, x, xAcc, nIter )
 
 	end
 
-	if( ~found ), error( 'Maximum number of iterations exceeded ' ); end
+	assert( found, 'Maximum number of iterations exceeded ' )
 end

@@ -9,14 +9,15 @@ function rand_test_quadroot()
 		res = sort( quadroot(a,b,c) );
 
         % if we check for equality, it always fail
-		ok = max(abs(z-res)) < 1e-7;
-		%ok = max(z-res) == 1;  // this would fail!
+		ok = min(abs(z-res) < 1e-7) == 1;
+		% ok = min(z==res) == 1;
 
 		if ( ~ok )
-			[a,b,c],
-			z,
-			res,
-		   error('Houston, we have a problem')
+			coeff=[a,b,c]
+			original=z
+			computed=res
+            diff=z-res
+		    error('something wrong')
         end
 	end
 

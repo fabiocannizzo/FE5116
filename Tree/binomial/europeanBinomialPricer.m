@@ -1,3 +1,9 @@
+% The function europeanBinomialPricer does not work with large N, because
+% the probability (1-p)^N drops to zero and because the variable 'binom'
+% overflows. For example with 2000 steps, the following fails
+% europeanBinomialPricer(0.99,1.01,0.5,1,2000,0,10,(@(x)max(x-10,0)))
+% For a more robust implementation see
+% europeanBinomialPricerRobust.m
 function res = europeanBinomialPricer( d, u, p, T, N, rf, spot, payoff )
 	% Auxiliary variables
 	ratioUd = u / d;
@@ -18,5 +24,5 @@ function res = europeanBinomialPricer( d, u, p, T, N, rf, spot, payoff )
 	end
 
 	res = exp( -rf * T ) * expectation;
-
+end
 

@@ -2,6 +2,7 @@
 % Compute the price of a European option with generic 'payoff' function
 % Use linbear boundary condition
 % w = 1: explicit, 0: implicit, 0.5: Crank Nicholson
+% The payoff must be expressed in the variable S, not logS
 function [pv, sgrid, pvs] = euroDouglasLinCondLogS(spot, T, r, y, vol, payoff, nT, nS, w)
 
   % compute constants

@@ -7,7 +7,7 @@ function rand_test_quadroot()
         a = 4*rand(1,1);
         
         % we compute the coefficients b and c, knowing that
-        % a^2 x + b x + c = a (x-r1)(x-r2)
+        % a x^2 + b x + c = a (x-r1)(x-r2)
 		c = a*z(1)*z(2);
 		b = -a*(z(1)+z(2));
 

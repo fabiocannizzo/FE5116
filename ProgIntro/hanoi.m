@@ -12,19 +12,27 @@ function moves = hanoi(n, from, to, via)
 	% data = [ 3, 0, 0
 	%          2, 0, 0
 	%          1, 0, 0
-	%          3, 0, 0   % last row: ho
+	%          3, 0, 0   % last row: number of discs in each pole
 	%        ]
 	% first pole contains the discs 3,2,1, i.e. a total of 3 discs
 	% all other columns contain 0 discs
+    
+    % In the main function we do some error checks, which do not need to 
+    % repeat during the recursion
+    % Note the use of the function sprintf to construct the error message
+    assert(n>=0, sprintf('n must be positive, but you entered: %d\n', n) );
+    assert(n == uint64(n), sprintf('n must be integer, but you entered: %d\n', n) );
+    assert(min([1,2,3] == sort([from, to, via])), "from, to and via must be the numbers 1, 2 and 3 in any order");
+    
 	data = zeros(n+1, 3);
 	data(1:n, from) = [n:-1:1];
 	data(n+1, from) = n;
 
 	% start recursion
 	moves = move(n, from, to, via, data, []);
+end
 
-
-% recusice function which performs and logs all necessary moves
+% recursive function which performs and logs all necessary moves
 function [moves, data] = move(n, from, to, via, data, moves)
    [m,nc] = size(data);
    if(n == 1)
@@ -43,4 +51,4 @@ function [moves, data] = move(n, from, to, via, data, moves)
 	   [moves, data] = move(1, from, to, via, data, moves);
 	   [moves, data] = move(n - 1, via, to, from, data, moves);
    end
-
+end

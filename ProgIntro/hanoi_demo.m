@@ -1,3 +1,4 @@
+% 'from', 'to' and 'via' are the pole indices and must be in the set {1,2,3}
 function hanoi_demo(n, from, to, via)
 	% compute moves
 	moves = hanoi(n, from, to, via);

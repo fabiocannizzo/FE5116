@@ -13,5 +13,6 @@ function r = sumDemo (n)
 		r(i,3) = 1-r(i,2);
 		r(i,4) = kahan( k*single( ones(1,i) ) );
 		r(i,5) = 1-r(i,4);
-	end
+    end
+end
 

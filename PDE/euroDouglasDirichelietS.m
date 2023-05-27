@@ -1,7 +1,7 @@
 % Black Scholes pde pricer using S as the state variable
 % Compute the price of a European option with generic 'payoff' function
 % Use Diricheliet boundary condition
-% w = 1: explicit, 0: implicit, 0.5: CrancK Nicholson
+% w = 1: explicit, 0: implicit, 0.5: CranK Nicholson
 function [pv, sgrid, pvs] = euroDouglasDirichelietS(spot, T, r, y, sigma, payoff, nT, nS, w)
   % grid geometry
   minS = spot * exp((r-y)*T + norminv(10e-7)     * sigma*sqrt(T));

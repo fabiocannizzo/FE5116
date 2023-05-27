@@ -11,4 +11,5 @@ function hanoi_demo(n, from, to, via)
     for i=1:nMoves
 		fprintf('%10d%10d%10d%10d\n', i, moves(i,1), moves(i,2), moves(i,3));
     end
+end
     

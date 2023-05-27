@@ -27,4 +27,4 @@ function [u, v, w]= arguments( x, y, z )
 		v = [y, y]';
 		w = [z z];
 	end
-
+end

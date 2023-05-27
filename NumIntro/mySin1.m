@@ -8,5 +8,5 @@ function sinx = mySin1( x )
 	x2 = x .* x;
 
 	sinx = x .* ( 1.0 + x2 .* ( c3 + x2 .* ( c5 + c7 .* x2 ) ) ); % Horner rule
-
+end
 

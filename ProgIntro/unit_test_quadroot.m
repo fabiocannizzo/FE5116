@@ -6,6 +6,7 @@ function unit_test_quadroot()
         sort(quadroot(1,-3,2)) == [1,2]
         sort(quadroot(1,5,6)) == [-3,-2]
         sort(quadroot(1,-5,6)) == [2,3]
+        sort(quadroot(2,-10,12)) == [2,3]
         ];
 
     assert(min(min(res)), 'test failed');

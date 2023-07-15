@@ -9,5 +9,5 @@ function [d, m, u, pu, pm] = parametersTrinomGBM( rf, yield, vol, T, N )
 	u = 1.0 / d;
 	pu = ( x1m - 2.0 * d / 3.0 ) / ( u - d );
 	m = 1.0;
-
+end
 

@@ -5,5 +5,5 @@ function [ d, u, p ] = parametersBinomGBMEqProb( rf, yield, vol, T, N )
 	d = x1 - h;
 	u = x1 + h;
 	p = 0.5;
-
+end
 

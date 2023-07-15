@@ -5,5 +5,5 @@ function [ d, u, p ] = parametersBinomGBMNextPeriod( rf, yield, vol, T, udRatio 
 	d = ( b - sqrt( b * b - 4.0 * udRatio * x2 ) ) / ( 2.0 * udRatio );
 	u = udRatio * d;
 	p = ( x1 - d ) / ( u - d );
-
+end
 

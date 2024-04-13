@@ -16,8 +16,8 @@ function rand_test_quadroot()
 
         % compare the computed roots with the original ones
         % if we check for equality, it always fail
-        ok = min(abs(z-res) < 1e-7) == 1;
-        % ok = min(z==res) == 1;  % this would fail
+        ok = min(abs(z-res) < 1e-12) == 1;
+        %ok = min(z==res) == 1;  % this would fail
 
         if ( ~ok )  % if there is an error, print info and stop
             coefficients=[a,b,c]

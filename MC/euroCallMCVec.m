@@ -13,7 +13,7 @@ function [res, stdErr] = euroCallMCVec( rf, yield, vol, T, spot, strike, nSim )
 
     % vectorial operations
     s = exp( logStdDev * rnds);
-	payoff = max( s - k, 0.0 );
+	payoff = exp( -rf * T ) * factor * max( s - k, 0.0 );
 
-	res = exp( -rf * T ) * factor * mean(payoff);
-    stdErr = exp( -rf * T ) * factor * sqrt(var(payoff) / nSim);
+	res = mean(payoff);
+    stdErr = sqrt(var(payoff) / nSim);

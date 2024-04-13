@@ -1,6 +1,6 @@
 function r = preorder(tree)
 	 assert(size(tree,1) >=1, 'tree must contain at least one node');
-     assert(size(tree,2) >=2, 'tree must have two columns');
+     assert(size(tree,2) ==2, 'tree must have two columns');
      r = inner_preorder(tree, 1, []);
 end
 

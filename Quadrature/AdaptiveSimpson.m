@@ -9,6 +9,7 @@ function [I,n] = AdaptiveSimpson( f, a, b, acc )
 
    [I,n] = RecursiveSimpson( f, a, c, b, fa, fc, fb, h/2, S1, acc );
    n = n+3;
+end
 
 
 function [I,n]=RecursiveSimpson(f, a, c, b, fa, fc, fb, h, S1, acc)
@@ -35,8 +36,9 @@ function [I,n]=RecursiveSimpson(f, a, c, b, fa, fc, fb, h, S1, acc)
 	   I = (16*S2-S1)/15;
 	   n = 2;
    end
-
+end
 
 
 function I=SimpsonStep( y1, y2, y3, h )
    I = (y1+4*y2+y3)*h/3;
+end

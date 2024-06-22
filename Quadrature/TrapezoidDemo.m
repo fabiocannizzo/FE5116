@@ -23,4 +23,4 @@ function I=TrapezoidDemo( f, a, b, m )
    hold off
 
    I=Trapezoid( f, a, b, m )
-
+end

@@ -26,4 +26,4 @@ function I=MidPointDemo( f, a, b, m )
    hold off
 
    I = MidPoint( f, a, b, m )
-
+end

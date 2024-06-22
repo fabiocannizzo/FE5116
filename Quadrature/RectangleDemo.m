@@ -26,4 +26,4 @@ function I=RectangleDemo( f, a, b, m )
    hold off
 
    I=Rectangle( f, a, b, m )
-
+end

@@ -9,3 +9,4 @@ function testmatprod(n)
 		end
 	end
 	disp('matprodtest succsses')
+end

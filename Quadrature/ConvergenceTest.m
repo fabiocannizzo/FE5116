@@ -20,4 +20,4 @@ function d=ConvergenceTest( f, a, b, I )
    lx=xlabel( 'n' ); set(lx, 'fontsize', 26);
    ly=ylabel( 'error' ); set(ly, 'fontsize', 26);
    hold off
-
+end

@@ -23,3 +23,4 @@ function crr_vs_jr( spot, strike, rf, yield, vol, T, N )
 
 	%plot
 	plot( (1:N)', errors );
+end

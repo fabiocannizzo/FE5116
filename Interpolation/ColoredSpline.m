@@ -86,4 +86,4 @@ text(4,65,'Cubic Spline','FontName','Times New Roman','FontSize',18,'Color',[1 1
 set(gca,'Color',[.3,0.5,.7],'FontSize',12); % graph's background color
 box on;
 hold off;
-
+end

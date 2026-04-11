@@ -32,6 +32,4 @@ function demo_plot
 	title( 'Error mySin1-mySin5 in logarithmic scale ' )
 	xlabel( 'x' )
 	legend( 'error mySin1', 'error mySin5')
-
-
-
+end

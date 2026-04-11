@@ -29,3 +29,4 @@ function newtonODEExample2( t0, t1, y0, a, np )
 	ylabel('position error')
     ttl=sprintf('Position Error for Newton ODE with:\na = %d,  pos(0) = %d,  vel(0) = %d', num2str(a), num2str(y0(1)), num2str(y0(2)));
 	title(ttl)
+end

@@ -8,16 +8,4 @@ function utils
 	fprintf( 'parametersBinomCRR : %f, %f, %f\n', d, u, p );
 	[a, b, c] = parametersBinomGBMEqProb( 0.01, 0.01, 0.1, 1.2, 1.3 );
 	fprintf( 'parametersBinomGBMEqProb:  %f, %f, %f\n', a, b, c);
-
-
-
-
-
-
-
-
-
-
-
-
-
+end

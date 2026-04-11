@@ -23,3 +23,4 @@ function y=auxstiff(x,dx,n,z,cf)
    y1=m*(dx*(imat(n,z)+rmat(n,z))+x*jmat(n,z));
    y2=s^2*( x*jmat(z,n)+dx*rmat(z,n)+x^2/(2*dx)*kmat(n,z)+x*qmat(n,z)+dx/2*smat(n,z));
    y=-y1-y2;
+end

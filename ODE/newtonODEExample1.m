@@ -38,6 +38,4 @@ function newtonODEExample1( t0, t1, y0, a, n )
 	legend(l, 'location', 'west')
 
 	hold off
-
-
-
+end

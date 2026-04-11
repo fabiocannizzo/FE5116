@@ -28,6 +28,4 @@ function Exercise2
 	ylabel( ax(2), 'error(x)' )
 	legend( [h1; h2], 'sin', 'mySin6', 'error mySin6')
 	saveas( 5, 'mySin4.png');
-
-
-
+end

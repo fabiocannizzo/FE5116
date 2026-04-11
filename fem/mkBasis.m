@@ -10,4 +10,4 @@ function [basis,dbasis]=mkBasis()
 	  @(x)-(8.*x-4);
 	  @(x)4.* x-1;
 	};
-
+end

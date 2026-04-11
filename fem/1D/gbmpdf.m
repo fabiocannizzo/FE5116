@@ -5,3 +5,4 @@ function y=gbmpdf(x,t,cf)
    y=lognpdf(x, log(x0)+(m-0.5*s^2)*t,s*sqrt(t));
    y(find(isnan(y)))=0;
    y(find(isinf(y)))=0;
+end

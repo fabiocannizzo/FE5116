@@ -17,3 +17,4 @@ function [r,h]=heron2(x)
 	end
 	r = pow2( r, p/2 );           % add back exponent
 	h(:,2) = pow2( h(:,2), p/2 ); % h is just for display
+end

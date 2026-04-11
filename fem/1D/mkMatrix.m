@@ -35,3 +35,4 @@ function y=mkMatrix(f,v)
 
 function matlabindex=idx(cindex)
   matlabindex=cindex+1;
+end

@@ -14,3 +14,4 @@ function dt=measureTime(fun, nRepeat, dryRun, args)
 		fun(args);
 	end
 	dt=toc(tStart)/nRepeat;
+end

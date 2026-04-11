@@ -22,3 +22,4 @@ function y=auxstiff(x,dx,n,z,cf)
    s=cf.sigma;
    m=cf.mu;
    y= -m*jmat(n,z)-(0.5*s*s/dx)*kmat(n,z);
+end

@@ -30,4 +30,4 @@ function I=SimpsonDemo( f, a, b, m )
    hold off
 
    I=Simpson( f, a, b, m )
-
+end

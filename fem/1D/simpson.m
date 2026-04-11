@@ -7,3 +7,4 @@ function s=simpson(v,p)
 	  i=i+2;
    end
    s=w*p;
+end

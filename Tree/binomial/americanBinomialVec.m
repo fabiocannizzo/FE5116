@@ -17,5 +17,4 @@ function val = americanBinomialVec( d, u, p, T, N, rf, spot, payoff )
 	end
 
 	val = v( 1 );
-
-
+end

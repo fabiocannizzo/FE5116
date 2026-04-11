@@ -10,5 +10,4 @@ function y=cirpdf(x,t,model)
    y=ncx2pdf(x/c, k, l)/c;
    y(find(isnan(y)))=0;
    y(find(isinf(y)))=0;
-
-
+end

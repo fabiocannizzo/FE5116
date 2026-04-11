@@ -24,3 +24,4 @@ function res = asianCall( rf, yield, vol, T, spot, strike, nSteps, nSim )
 	end
 
 	res = exp( -rf * T ) * priceSum / nSim;
+end

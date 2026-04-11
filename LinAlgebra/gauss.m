@@ -43,5 +43,4 @@ function X=gauss_partial(AB)
 
 function X=gauss_total(A,B)
 	error('not implemented')
-
-
+end

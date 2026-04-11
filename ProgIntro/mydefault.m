@@ -6,4 +6,4 @@ function z=mydefault(x,y)
     end
 
     z = x+y;
-
+end

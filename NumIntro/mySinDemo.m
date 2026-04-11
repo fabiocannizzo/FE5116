@@ -55,7 +55,4 @@ function mySinDemo
 	ylabel( ax(2), 'error(x)' )
 	legend( [h1; h2], 'sin', 'mySin3', 'error mySin3')
 	saveas( 4, 'mySin3.png');
-
-
-
-
+end

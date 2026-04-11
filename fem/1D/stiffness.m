@@ -22,4 +22,4 @@ function y=f(x0,dx,n,z,cf,u)
    d3= b .* bx .* psin;
    d4= b .* b .* zetan / (2*dx);
    y = -(d1+d2) .* psiz - (d3+d4) .* zetaz;
-
+end

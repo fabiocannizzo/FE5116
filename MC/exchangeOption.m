@@ -23,4 +23,4 @@ function [price, stderr] = exchangeOption(rf, yx, yy, sx, sy, rho, x0, y0, T, ns
 
    price = df * mean(payoff);
    stderr = df * sqrt(var(payoff) / nsim);
-
+end

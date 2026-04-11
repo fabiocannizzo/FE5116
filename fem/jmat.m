@@ -3,3 +3,4 @@ function v=jmat(r,c)
 				  2/3,   0, -2/3;
 				  -1/6, 2/3, 1/2];
    v = m(r,c);
+end

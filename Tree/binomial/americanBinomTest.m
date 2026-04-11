@@ -17,6 +17,4 @@ function americanBinomTest( spot, strike, rf, vol, T, N )
 	blk = df * black( fwd, strike, vol, T, false );
 
 	plot( (1:N)', [ binom1-blk, binom2-blk ] );
-
-
-
+end

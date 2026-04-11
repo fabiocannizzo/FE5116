@@ -19,5 +19,4 @@ function americanTrinomTest( spot, strike, rf, vol, T, N )
 	blk = df * black( fwd, strike, vol, T, false );
 
 	plot( arr, [ trinom1 - blk, binom1 - blk] );
-
-
+end

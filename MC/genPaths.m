@@ -28,3 +28,4 @@ function [paths] = genPaths(mu, vol, S0, T, nT, nsim)
 
 	display( ['log-variance (empirical):   ', num2str(var(log(lastValue))) ] );
 	display( ['log-variance (theoretical): ', num2str(vol^2*T) ] );
+end

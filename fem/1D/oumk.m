@@ -25,3 +25,4 @@ function y=auxstiff(x,dx,n,z,cf)
    driftterm=k*(dx*(imat(n,z)+rmat(n,z))+(x-th)*jmat(n,z));
    diffterm=(0.5*s*s/dx)*kmat(n,z);
    y= driftterm-diffterm;
+end

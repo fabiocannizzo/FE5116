@@ -1,1 +1,1 @@
-Small code snippets in Octave to support my lectures in Numerical Methods.
+Small code snippets in Matlab to support my lectures in Numerical Methods.
